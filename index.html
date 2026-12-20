@@ -1453,9 +1453,47 @@
       custom: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`
     };
 
+    const MODEL_URLS = {
+      concept: 'https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/CarConcept/glTF-Binary/CarConcept.glb',
+      ferrari: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/models/gltf/ferrari.glb'
+    };
+
     const CAR_FLEET = [
       {
+        id: 'hyper-concept-red',
+        modelKey: 'concept',
+        name: 'HyperConcept GT-X (Ultra HD)',
+        category: 'رياضية',
+        year: '2026',
+        spec: 'نموذج فائق الدقة • V12 هجين 950 حصان',
+        engineTitle: 'محرك V12 هجين فائق الأداء',
+        engineShort: '950 حصان • دقة استوديو Ultra HD',
+        color: '#b91c1c',
+        useOriginalPaint: true,
+        metalness: 0.65,
+        roughness: 0.18,
+        clearcoat: 1.0,
+        camPos: [4.3, 1.85, 4.4]
+      },
+      {
+        id: 'hyper-concept-stealth',
+        modelKey: 'concept',
+        name: 'HyperConcept Stealth Black',
+        category: 'حلبة',
+        year: '2026',
+        spec: 'نموذج فائق الدقة • أسود كربوني 1020 حصان',
+        engineTitle: 'محرك V12 توين تيربو كربوني',
+        engineShort: '1020 حصان • نسخة الحلبات',
+        color: '#141418',
+        useOriginalPaint: false,
+        metalness: 0.55,
+        roughness: 0.3,
+        clearcoat: 0.75,
+        camPos: [-4.4, 1.8, 4.3]
+      },
+      {
         id: 'ferrari-458',
+        modelKey: 'ferrari',
         name: 'Ferrari 458 Italia',
         category: 'رياضية',
         year: '2024',
@@ -1463,66 +1501,43 @@
         engineTitle: 'محرك V8 سعة 4.5 لتر',
         engineShort: '570 حصان • تنفس طبيعي',
         color: '#cc1111',
+        useOriginalPaint: false,
         metalness: 0.62,
         roughness: 0.2,
         clearcoat: 1.0,
         camPos: [4.5, 2.0, 4.7]
       },
       {
+        id: 'hyper-concept-pearl',
+        modelKey: 'concept',
+        name: 'HyperConcept Pearl Edition',
+        category: 'فاخرة',
+        year: '2026',
+        spec: 'نموذج فائق الدقة • أبيض لؤلؤي 880 حصان',
+        engineTitle: 'منظومة V8 هجينة فاخرة',
+        engineShort: '880 حصان • مقصورة فائقة الدقة',
+        color: '#eceef2',
+        useOriginalPaint: false,
+        metalness: 0.4,
+        roughness: 0.14,
+        clearcoat: 1.0,
+        camPos: [4.1, 2.0, -4.3]
+      },
+      {
         id: 'pista-black',
+        modelKey: 'ferrari',
         name: '488 Pista Black Edition',
-        category: 'حلبة',
+        category: 'هجينة',
         year: '2025',
         spec: 'V8 توين تيربو • 710 حصان',
         engineTitle: 'محرك V8 توين تيربو 3.9L',
         engineShort: '710 حصان • شحن مزدوج',
-        color: '#141418',
+        color: '#18181b',
+        useOriginalPaint: false,
         metalness: 0.5,
-        roughness: 0.36,
-        clearcoat: 0.45,
+        roughness: 0.34,
+        clearcoat: 0.5,
         camPos: [-4.4, 1.9, 4.5]
-      },
-      {
-        id: 'f8-white',
-        name: 'F8 Tributo Pearl',
-        category: 'فاخرة',
-        year: '2025',
-        spec: 'V8 سعة 3.9 لتر • 720 حصان',
-        engineTitle: 'محرك V8 تريبوتو 3.9L',
-        engineShort: '720 حصان • عزم 770 نيوتن',
-        color: '#e8eaee',
-        metalness: 0.38,
-        roughness: 0.16,
-        clearcoat: 1.0,
-        camPos: [4.2, 2.1, -4.3]
-      },
-      {
-        id: 'gt-corsa',
-        name: 'GT Corsa Crimson',
-        category: 'رياضية',
-        year: '2026',
-        spec: 'V12 تنفس طبيعي • 780 حصان',
-        engineTitle: 'محرك V12 سعة 6.5 لتر',
-        engineShort: '780 حصان • أداء سباقات',
-        color: '#7f1d1d',
-        metalness: 0.72,
-        roughness: 0.22,
-        clearcoat: 1.0,
-        camPos: [-4.6, 1.75, -4.2]
-      },
-      {
-        id: 'shadow-hybrid',
-        name: 'Night Shadow Hybrid RS',
-        category: 'هجينة',
-        year: '2026',
-        spec: 'V8 هجين + كهرباء • 830 حصان',
-        engineTitle: 'منظومة V8 هجينة كهربائية',
-        engineShort: '830 حصان • دفع رباعي ذكي',
-        color: '#3f3f46',
-        metalness: 0.78,
-        roughness: 0.28,
-        clearcoat: 0.8,
-        camPos: [4.8, 2.2, 3.9]
       }
     ];
 
@@ -1678,26 +1693,46 @@
       homeScreen.classList.remove('hidden');
     }
 
+    let loadedModelKey = null;
+    let isLoadingModel = false;
+    let pendingCarId = null;
+
     function openCarViewer(carId) {
       const car = CAR_FLEET.find((c) => c.id === carId);
       if (!car) return;
       activeCarId = car.id;
 
-      showAllParts();
-      setBodyOpacity(100);
-      setExplode(0);
       selectedPart = null;
       showListView();
       switchTab('tab-parts');
+      document.getElementById('car-badge-text').textContent = car.name;
 
-      const c = new THREE.Color(car.color);
-      bodyMaterials.forEach((m) => {
-        if (m.color) m.color.copy(c);
-        if ('metalness' in m) m.metalness = car.metalness;
-        if ('roughness' in m) m.roughness = car.roughness;
-        if ('clearcoat' in m) m.clearcoat = car.clearcoat;
-        m.needsUpdate = true;
-      });
+      homeScreen.classList.add('hidden');
+      setTimeout(syncCanvasSize, 50);
+
+      if (loadedModelKey === car.modelKey && !isLoadingModel) {
+        applyCarProfile(car);
+      } else {
+        pendingCarId = car.id;
+        loadModelByKey(car.modelKey, car);
+      }
+    }
+
+    function applyCarProfile(car) {
+      showAllParts();
+      setBodyOpacity(100);
+      setExplode(0);
+
+      if (!car.useOriginalPaint) {
+        const c = new THREE.Color(car.color);
+        bodyMaterials.forEach((m) => {
+          if (m.color) m.color.copy(c);
+          if ('metalness' in m) m.metalness = car.metalness;
+          if ('roughness' in m) m.roughness = car.roughness;
+          if ('clearcoat' in m) m.clearcoat = car.clearcoat;
+          m.needsUpdate = true;
+        });
+      }
 
       document.querySelectorAll('.color-dot').forEach((dot) => {
         dot.classList.toggle('active', dot.dataset.color.toLowerCase() === car.color.toLowerCase());
@@ -1714,9 +1749,6 @@
 
       targetGoal = new THREE.Vector3(0, 0.55, 0);
       cameraGoal = new THREE.Vector3(...car.camPos);
-
-      homeScreen.classList.add('hidden');
-      setTimeout(syncCanvasSize, 50);
     }
 
     function renderHomeCars() {
@@ -1871,17 +1903,38 @@
       return { id, iconSvg, name, category, isInternal, shortDesc, desc, objects, basePositions, explodeVec };
     }
 
-    function loadBaseCarModel() {
+    function loadModelByKey(modelKey, targetCar = CAR_FLEET[0]) {
+      const url = MODEL_URLS[modelKey] || MODEL_URLS.concept;
+      isLoadingModel = true;
+      showLoader(
+        modelKey === 'concept' ? 'جاري تحميل النموذج المتطور Ultra HD' : 'جاري تحميل Ferrari 458 Italia',
+        'تحميل المجسم والخامات ثلاثية الأبعاد...'
+      );
+
       const dracoLoader = new DRACOLoader();
       dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/');
       const loader = new GLTFLoader();
       loader.setDRACOLoader(dracoLoader);
 
       loader.load(
-        'https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/models/gltf/ferrari.glb',
+        url,
         (gltf) => {
+          isLoadingModel = false;
+          loadedModelKey = modelKey;
           clearCar();
-          const model = gltf.scene.children[0] || gltf.scene;
+
+          const model = gltf.scene;
+
+          // Normalize scale & center on ground cleanly for any model
+          const rawBox = new THREE.Box3().setFromObject(model);
+          const rawSize = rawBox.getSize(new THREE.Vector3());
+          const maxDim = Math.max(rawSize.x, rawSize.y, rawSize.z) || 1;
+          const scale = 4.4 / maxDim;
+          model.scale.setScalar(scale);
+
+          const scaledBox = new THREE.Box3().setFromObject(model);
+          const center = scaledBox.getCenter(new THREE.Vector3());
+          model.position.set(-center.x, -scaledBox.min.y, -center.z);
           carRoot.add(model);
 
           const bodyMeshes = [];
@@ -1890,65 +1943,104 @@
           const interiorMeshes = [];
           bodyMaterials = [];
 
-          const currentCar = CAR_FLEET.find((c) => c.id === activeCarId) || CAR_FLEET[0];
-          const paintMat = new THREE.MeshPhysicalMaterial({
-            color: new THREE.Color(currentCar.color),
-            metalness: currentCar.metalness,
-            roughness: currentCar.roughness,
-            clearcoat: currentCar.clearcoat,
-            clearcoatRoughness: 0.05
-          });
-          bodyMaterials.push(paintMat);
+          const activeCar = CAR_FLEET.find((c) => c.id === (pendingCarId || activeCarId)) || targetCar;
 
-          const glassMat = new THREE.MeshPhysicalMaterial({
-            color: 0xffffff,
-            metalness: 0.15,
-            roughness: 0.05,
-            transmission: 0.88,
-            transparent: true,
-            opacity: 0.5
-          });
+          if (modelKey === 'ferrari') {
+            const paintMat = new THREE.MeshPhysicalMaterial({
+              color: new THREE.Color(activeCar.color),
+              metalness: activeCar.metalness,
+              roughness: activeCar.roughness,
+              clearcoat: activeCar.clearcoat,
+              clearcoatRoughness: 0.05
+            });
+            bodyMaterials.push(paintMat);
 
-          model.traverse((child) => {
-            if (!child.isMesh) return;
-            const n = (child.name || '').toLowerCase();
-            const mName = (child.material?.name || '').toLowerCase();
-            if (n.includes('body') || mName.includes('body') || mName.includes('paint')) {
-              child.material = paintMat;
-              bodyMeshes.push(child);
-            } else if (n.includes('glass') || mName.includes('glass')) {
-              child.material = glassMat;
-              glassMeshes.push(child);
-            } else if (n.includes('wheel') || n.includes('rim') || n.includes('tire') || n.includes('brake')) {
-              wheelMeshes.push(child);
-            } else {
-              interiorMeshes.push(child);
+            const glassMat = new THREE.MeshPhysicalMaterial({
+              color: 0xffffff,
+              metalness: 0.15,
+              roughness: 0.05,
+              transmission: 0.88,
+              transparent: true,
+              opacity: 0.5
+            });
+
+            model.traverse((child) => {
+              if (!child.isMesh) return;
+              const n = (child.name || '').toLowerCase();
+              const mName = (child.material?.name || '').toLowerCase();
+              if (n.includes('body') || mName.includes('body') || mName.includes('paint')) {
+                child.material = paintMat;
+                bodyMeshes.push(child);
+              } else if (n.includes('glass') || mName.includes('glass')) {
+                child.material = glassMat;
+                glassMeshes.push(child);
+              } else if (n.includes('wheel') || n.includes('rim') || n.includes('tire') || n.includes('brake')) {
+                wheelMeshes.push(child);
+              } else {
+                interiorMeshes.push(child);
+              }
+            });
+          } else {
+            // Preserve Ultra-HD PBR materials of Khronos CarConcept while indexing body/glass/wheels/interior!
+            model.traverse((child) => {
+              if (!child.isMesh) return;
+              const n = (child.name || '').toLowerCase();
+              const m = child.material;
+              const mName = (m?.name || '').toLowerCase();
+
+              if (
+                mName.includes('paint') ||
+                mName.includes('body') ||
+                mName.includes('coat') ||
+                n.includes('body') ||
+                n.includes('door') ||
+                n.includes('hood') ||
+                n.includes('fender') ||
+                n.includes('bumper') ||
+                n.includes('roof') ||
+                (m && m.clearcoat > 0.4 && !mName.includes('glass') && !mName.includes('window'))
+              ) {
+                bodyMeshes.push(child);
+                if (m && !bodyMaterials.includes(m)) bodyMaterials.push(m);
+              } else if (mName.includes('glass') || mName.includes('window') || n.includes('glass') || (m && m.transmission > 0.2)) {
+                glassMeshes.push(child);
+              } else if (n.includes('wheel') || n.includes('tire') || n.includes('rim') || n.includes('brake') || mName.includes('tire') || mName.includes('rim')) {
+                wheelMeshes.push(child);
+              } else {
+                interiorMeshes.push(child);
+              }
+            });
+
+            if (bodyMeshes.length === 0) {
+              model.traverse((child) => {
+                if (child.isMesh) {
+                  bodyMeshes.push(child);
+                  if (child.material && !bodyMaterials.includes(child.material)) {
+                    bodyMaterials.push(child.material);
+                  }
+                }
+              });
             }
-          });
-
-          const wheelGroups = [];
-          ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr'].forEach((wName) => {
-            const wg = model.getObjectByName(wName);
-            if (wg) wheelGroups.push(wg);
-          });
+          }
 
           const { internals, map } = createInternalMechanicalParts();
           carRoot.add(internals);
 
           registeredParts = [
-            makePart('engine', ICONS.engine, currentCar.engineTitle, 'قطعة داخلية', true, currentCar.engineShort, 'محرك مثبت في المنتصف الخلفي للسيارة لتحقيق توازن مثالي وأداء فائق.', [map.engineGroup], new THREE.Vector3(0, 0.95, 0.35)),
+            makePart('engine', ICONS.engine, activeCar.engineTitle, 'قطعة داخلية', true, activeCar.engineShort, 'محرك عالي الأداء مثبت في الشاصي لتحقيق توازن مثالي واستجابة فورية.', [map.engineGroup], new THREE.Vector3(0, 0.95, 0.35)),
             makePart('gearbox', ICONS.gearbox, 'علبة التروس (F1 DCT)', 'قطعة داخلية', true, '7 سرعات • مزدوج القابض', 'ناقل حركة أوتوماتيكي بـ 7 سرعات مزدوج القابض لتبديل فائق السرعة دون فقدان العزم.', [map.gearboxGroup], new THREE.Vector3(0, 0.45, 0.95)),
             makePart('battery', ICONS.battery, 'البطارية (12V)', 'قطعة داخلية', true, 'تغذية الأنظمة الكهربائية', 'بطارية 12 فولت مثبتة في المقدمة لتغذية أنظمة التشغيل والإلكترونيات والحساسات.', [map.batteryGroup], new THREE.Vector3(0.65, 0.6, -0.65)),
             makePart('radiator', ICONS.radiator, 'الراديتر ونظام التبريد', 'قطعة داخلية', true, 'مبرد أمامي بمراوح مزدوجة', 'مبرد أمامي عالي الكفاءة مع مراوح مزدوجة للحفاظ على درجة حرارة المحرك المثالية.', [map.radiatorGroup], new THREE.Vector3(0, 0.35, -1.1)),
-            makePart('exhaust', ICONS.exhaust, 'نظام العادم الثلاثي', 'قطعة داخلية', true, '3 مخارج رياضية خلفية', 'نظام عادم رياضي بـ 3 مخارج خلفية لتقليل الضغط العكسي وتحسين الأداء والصوت.', [map.exhaustGroup], new THREE.Vector3(0, 0.25, 1.25)),
-            makePart('fuel', ICONS.fuel, 'خزان الوقود', 'قطعة داخلية', true, 'سعة 86 لتر • وسط الشاصي', 'خزان وقود بسعة 86 لتراً موضوع خلف المقاعد مباشرة لتوزيع مثالي للوزن.', [map.fuelGroup], new THREE.Vector3(0, 0.65, 0)),
-            makePart('body', ICONS.body, 'الهيكل الخارجي', 'خارجي', false, 'ألمنيوم خفيف • انسيابي', 'هيكل مصنوع من الألمنيوم الخفيف بتصميم انسيابي يقلل مقاومة الهواء.', bodyMeshes.length ? bodyMeshes : [model], new THREE.Vector3(0, 0.8, 0)),
-            makePart('wheels', ICONS.wheels, 'العجلات والمكابح', 'خارجي', false, 'جنوط 20 إنش • كربون سيراميك', 'جنوط رياضية مقاس 20 إنش مع أقراص مكابح كربون-سيراميك عالية الأداء.', wheelGroups.length ? wheelGroups : wheelMeshes, new THREE.Vector3(0, -0.25, 0)),
-            makePart('glass', ICONS.glass, 'الزجاج والمقصورة', 'خارجي', false, 'زجاج شفاف يكشف المحرك', 'الزجاج الأمامي والخلفي الشفاف الذي يكشف حجرة المحرك الخلفية.', glassMeshes, new THREE.Vector3(0, 1.05, 0)),
-            makePart('interior', ICONS.interior, 'المقصورة الداخلية', 'قطعة داخلية', true, 'مقاعد رياضية ومقود F1', 'المقاعد الرياضية الجلدية، المقود المزود بأزرار التحكم، ولوحة القيادة.', interiorMeshes, new THREE.Vector3(0, 0.4, 0))
+            makePart('exhaust', ICONS.exhaust, 'نظام العادم الرياضي', 'قطعة داخلية', true, 'مخارج رياضية خلفية', 'نظام عادم رياضي لتقليل الضغط العكسي وتحسين الأداء والصوت.', [map.exhaustGroup], new THREE.Vector3(0, 0.25, 1.25)),
+            makePart('fuel', ICONS.fuel, 'خزان الوقود', 'قطعة داخلية', true, 'سعة 86 لتر • وسط الشاصي', 'خزان وقود مدمج في وسط الشاصي لتحقيق توزيع مثالي للوزن.', [map.fuelGroup], new THREE.Vector3(0, 0.65, 0)),
+            makePart('body', ICONS.body, 'الهيكل الخارجي (Ultra HD)', 'خارجي', false, 'طلاء Clearcoat • انسيابي', 'هيكل خارجي فائق الدقة بخامات PBR وانعكاسات استوديو حقيقية.', bodyMeshes, new THREE.Vector3(0, 0.85, 0)),
+            makePart('wheels', ICONS.wheels, 'العجلات والمكابح', 'خارجي', false, 'جنوط رياضية • كربون سيراميك', 'جنوط رياضية عالية الدقة مع أقراص مكابح كربون-سيراميك.', wheelMeshes, new THREE.Vector3(0, -0.25, 0)),
+            makePart('glass', ICONS.glass, 'الزجاج والمصابيح', 'خارجي', false, 'زجاج شفاف • إضاءة LED', 'الزجاج الشفاف بتقنية Transmission والمصابيح الأمامية والخلفية.', glassMeshes, new THREE.Vector3(0, 1.05, 0)),
+            makePart('interior', ICONS.interior, 'المقصورة الداخلية', 'قطعة داخلية', true, 'مقاعد رياضية ولوحة قيادة', 'المقصورة الداخلية المفصّلة مع المقاعد الرياضية والمقود والتفاصيل الدقيقة.', interiorMeshes, new THREE.Vector3(0, 0.4, 0))
           ].filter((p) => p.objects.length > 0);
 
-          renderPartsList();
+          applyCarProfile(activeCar);
+          pendingCarId = null;
           hideLoader();
         },
         (xhr) => {
@@ -1957,9 +2049,14 @@
           }
         },
         (err) => {
+          isLoadingModel = false;
           console.error(err);
-          loaderSub.textContent = 'تعذر التحميل من الإنترنت';
-          hideLoader();
+          if (modelKey !== 'ferrari') {
+            loadModelByKey('ferrari', targetCar);
+          } else {
+            loaderSub.textContent = 'تعذر التحميل من الإنترنت';
+            hideLoader();
+          }
         }
       );
     }
@@ -2300,7 +2397,7 @@
 
     renderHomeCars();
     animate();
-    loadBaseCarModel();
+    loadModelByKey('concept', CAR_FLEET[0]);
   </script>
 </body>
 </html>
