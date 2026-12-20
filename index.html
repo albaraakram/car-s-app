@@ -1813,93 +1813,180 @@
       });
     }
 
+    function applyRealisticMetalFinish(root, isGearbox = false) {
+      let idx = 0;
+      root.traverse((child) => {
+        if (!child.isMesh) return;
+        child.castShadow = true;
+        child.receiveShadow = true;
+        const orig = child.material;
+        const c = orig && orig.color ? orig.color : new THREE.Color(0x94a3b8);
+        const hsl = {};
+        c.getHSL(hsl);
+        const realisticColor = new THREE.Color();
+        if (hsl.h > 0.45 && hsl.h < 0.62 && hsl.s > 0.25) {
+          realisticColor.setHex(isGearbox ? 0x475569 : 0x991b1b);
+        } else if (hsl.l > 0.78) {
+          realisticColor.setHex(0xb8c2cc);
+        } else if (hsl.l < 0.25) {
+          realisticColor.setHex(0x27272a);
+        } else {
+          realisticColor.copy(c).lerp(new THREE.Color(isGearbox ? 0x94a3b8 : 0x71717a), 0.45);
+        }
+
+        child.material = new THREE.MeshStandardMaterial({
+          color: realisticColor,
+          metalness: isGearbox ? 0.86 : 0.78,
+          roughness: idx % 3 === 0 ? 0.24 : 0.36
+        });
+        idx++;
+      });
+    }
+
+    function loadCadPartIntoGroup(partId, targetGroup, targetSize, isGearbox = false) {
+      const urls = PART_MODEL_URLS[partId];
+      if (!urls) return;
+      const urlList = Array.isArray(urls) ? urls : [urls];
+
+      const mountIntoCar = (sourceScene) => {
+        while (targetGroup.children.length) targetGroup.remove(targetGroup.children[0]);
+        const clone = sourceScene.clone(true);
+        applyRealisticMetalFinish(clone, isGearbox);
+
+        const rawBox = new THREE.Box3().setFromObject(clone);
+        const rawSize = rawBox.getSize(new THREE.Vector3());
+        const scale = targetSize / (Math.max(rawSize.x, rawSize.y, rawSize.z) || 1);
+        clone.scale.setScalar(scale);
+
+        const scaledBox = new THREE.Box3().setFromObject(clone);
+        const center = scaledBox.getCenter(new THREE.Vector3());
+        clone.position.set(-center.x, -center.y, -center.z);
+
+        clone.traverse((c) => {
+          if (c.isMesh) {
+            c.userData.partId = partId;
+          }
+        });
+        targetGroup.add(clone);
+      };
+
+      if (partModelCache.has(partId)) {
+        mountIntoCar(partModelCache.get(partId));
+        return;
+      }
+
+      const dracoLoader = new DRACOLoader();
+      dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/');
+      const loader = new GLTFLoader();
+      loader.setDRACOLoader(dracoLoader);
+
+      const tryLoad = (i) => {
+        if (i >= urlList.length) return;
+        loader.load(
+          urlList[i],
+          (gltf) => {
+            partModelCache.set(partId, gltf.scene);
+            mountIntoCar(gltf.scene);
+          },
+          undefined,
+          () => tryLoad(i + 1)
+        );
+      };
+      tryLoad(0);
+    }
+
     function createInternalMechanicalParts() {
       const internals = new THREE.Group();
       internals.name = 'internal_mechanics';
 
-      const metalMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.25 });
-      const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.35 });
-      const redValveMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, metalness: 0.5, roughness: 0.3 });
-      const copperMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.85, roughness: 0.28 });
-      const batteryMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.2, roughness: 0.6 });
-      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.12 });
+      const metalMat = new THREE.MeshStandardMaterial({ color: 0xa1a1aa, metalness: 0.85, roughness: 0.25 });
+      const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x27272a, metalness: 0.8, roughness: 0.35 });
+      const redMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, metalness: 0.55, roughness: 0.28 });
+      const copperMat = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.85, roughness: 0.28 });
+      const batteryMat = new THREE.MeshStandardMaterial({ color: 0x18181b, metalness: 0.25, roughness: 0.55 });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, metalness: 0.92, roughness: 0.14 });
 
+      // 1. Real CAD Engine mounted directly in the engine bay
       const engineGroup = new THREE.Group();
-      engineGroup.position.set(0, 0.52, 0.85);
-      engineGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.34, 0.72), metalMat));
-      for (const side of [-1, 1]) {
-        const head = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.14, 0.68), redValveMat);
-        head.position.set(side * 0.24, 0.18, 0);
-        head.rotation.z = side * -0.45;
-        engineGroup.add(head);
-        for (let i = 0; i < 4; i++) {
-          const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.26, 12), chromeMat);
-          pipe.position.set(side * 0.14, 0.28, -0.22 + i * 0.15);
-          pipe.rotation.z = side * 0.45;
-          engineGroup.add(pipe);
-        }
-      }
-      const plenum = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.12, 0.58), darkMetalMat);
-      plenum.position.set(0, 0.34, 0);
-      engineGroup.add(plenum);
+      engineGroup.position.set(0, 0.52, 0.72);
       internals.add(engineGroup);
+      loadCadPartIntoGroup('engine', engineGroup, 0.92, false);
 
+      // 2. Real CAD Gearbox mounted directly behind the engine
       const gearboxGroup = new THREE.Group();
-      gearboxGroup.position.set(0, 0.42, 1.48);
-      const gearMain = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.52, 16), darkMetalMat);
-      gearMain.rotation.x = Math.PI / 2;
-      gearboxGroup.add(gearMain);
-      const diff = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 0.24), metalMat);
-      diff.position.set(0, 0, 0.08);
-      gearboxGroup.add(diff);
+      gearboxGroup.position.set(0, 0.44, 1.38);
       internals.add(gearboxGroup);
+      loadCadPartIntoGroup('gearbox', gearboxGroup, 0.76, true);
 
+      // 3. Detailed Exhaust System (twin manifolds + catalytic + muffler + tips)
       const exhaustGroup = new THREE.Group();
-      exhaustGroup.position.set(0, 0.32, 1.55);
-      const muffler = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.72, 16), chromeMat);
+      exhaustGroup.position.set(0, 0.3, 1.48);
+      const muffler = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.68, 20), chromeMat);
       muffler.rotation.z = Math.PI / 2;
-      muffler.position.set(0, 0, 0.35);
+      muffler.position.set(0, 0, 0.36);
       exhaustGroup.add(muffler);
-      for (const offset of [-0.11, 0, 0.11]) {
-        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.25, 16), chromeMat);
+      for (const offset of [-0.14, 0, 0.14]) {
+        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.034, 0.24, 18), chromeMat);
         tip.rotation.x = Math.PI / 2;
-        tip.position.set(offset, 0, 0.5);
+        tip.position.set(offset, 0, 0.52);
         exhaustGroup.add(tip);
       }
-      for (const side of [-0.26, 0.26]) {
-        const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.65, 12), copperMat);
+      for (const side of [-0.24, 0.24]) {
+        const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.72, 14), copperMat);
         pipe.rotation.x = Math.PI / 2;
-        pipe.position.set(side, 0.04, 0);
+        pipe.position.set(side, 0.04, -0.02);
         exhaustGroup.add(pipe);
+        const cat = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.22, 16), darkMetalMat);
+        cat.rotation.x = Math.PI / 2;
+        cat.position.set(side, 0.04, 0.12);
+        exhaustGroup.add(cat);
       }
       internals.add(exhaustGroup);
 
+      // 4. Detailed Radiator with cooling fins & dual fans
       const radiatorGroup = new THREE.Group();
-      radiatorGroup.position.set(0, 0.42, -1.65);
-      const radCore = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.36, 0.09), metalMat);
-      radCore.rotation.x = 0.25;
+      radiatorGroup.position.set(0, 0.42, -1.55);
+      const radFrame = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.36, 0.08), darkMetalMat);
+      radFrame.rotation.x = 0.22;
+      radiatorGroup.add(radFrame);
+      const radCore = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.3, 0.095), metalMat);
+      radCore.rotation.x = 0.22;
       radiatorGroup.add(radCore);
-      for (const side of [-0.24, 0.24]) {
-        const fanRing = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.018, 10, 24), darkMetalMat);
-        fanRing.position.set(side, 0, 0.07);
-        fanRing.rotation.x = 0.25;
+      for (const side of [-0.22, 0.22]) {
+        const fanRing = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.016, 10, 24), darkMetalMat);
+        fanRing.position.set(side, 0, 0.065);
+        fanRing.rotation.x = 0.22;
         radiatorGroup.add(fanRing);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 14), chromeMat);
+        hub.rotation.x = Math.PI / 2 + 0.22;
+        hub.position.set(side, 0, 0.065);
+        radiatorGroup.add(hub);
       }
       internals.add(radiatorGroup);
 
+      // 5. Detailed 12V Battery with terminals & clamp
       const batteryGroup = new THREE.Group();
-      batteryGroup.position.set(0.35, 0.46, -1.2);
-      batteryGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.22, 0.2), batteryMat));
-      const posPole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.05, 10), redValveMat);
-      posPole.position.set(-0.08, 0.13, 0);
-      const negPole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.05, 10), chromeMat);
-      negPole.position.set(0.08, 0.13, 0);
+      batteryGroup.position.set(0.32, 0.44, -1.15);
+      batteryGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.21, 0.19), batteryMat));
+      const batTop = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.03, 0.2), darkMetalMat);
+      batTop.position.set(0, 0.11, 0);
+      batteryGroup.add(batTop);
+      const posPole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.045, 12), redMat);
+      posPole.position.set(-0.08, 0.14, 0);
+      const negPole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.045, 12), chromeMat);
+      negPole.position.set(0.08, 0.14, 0);
       batteryGroup.add(posPole, negPole);
       internals.add(batteryGroup);
 
+      // 6. Fuel Tank with mounting straps
       const fuelGroup = new THREE.Group();
-      fuelGroup.position.set(0, 0.44, 0.35);
-      fuelGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.26, 0.24), darkMetalMat));
+      fuelGroup.position.set(0, 0.42, 0.22);
+      fuelGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.24, 0.22), darkMetalMat));
+      for (const sx of [-0.26, 0.26]) {
+        const strap = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.255, 0.235), metalMat);
+        strap.position.set(sx, 0, 0);
+        fuelGroup.add(strap);
+      }
       internals.add(fuelGroup);
 
       return { internals, map: { engineGroup, gearboxGroup, exhaustGroup, radiatorGroup, batteryGroup, fuelGroup } };
@@ -2283,6 +2370,7 @@
         activePartStageMeshes = [];
 
         const clone = sceneObj.clone(true);
+        applyRealisticMetalFinish(clone, partId === 'gearbox');
         const rawBox = new THREE.Box3().setFromObject(clone);
         const rawSize = rawBox.getSize(new THREE.Vector3());
         const scale = 2.6 / (Math.max(rawSize.x, rawSize.y, rawSize.z) || 1);
