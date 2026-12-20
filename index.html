@@ -1084,6 +1084,405 @@
     #file-input {
       display: none;
     }
+
+    /* =========================================
+       SHOPPING CART, SUB-PARTS & CHECKOUT UI
+       ========================================= */
+    .cart-btn-wrap {
+      position: relative;
+      pointer-events: auto;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-phone);
+      pointer-events: none;
+    }
+
+    .cart-badge.visible {
+      display: flex;
+    }
+
+    .part-price-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .price-main {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .price-sku {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .stock-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .detail-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .detail-actions-row .uber-btn-primary,
+    .detail-actions-row .uber-btn-secondary {
+      height: 44px;
+      font-size: 13px;
+      padding: 0 10px;
+    }
+
+    /* Sub-Parts Breakdown */
+    .subparts-section {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .subparts-section.visible {
+      display: flex;
+    }
+
+    .subparts-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      padding-top: 4px;
+    }
+
+    .subparts-title span {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .subpart-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subpart-card:hover,
+    .subpart-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .subpart-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .subpart-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .subpart-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .subpart-add-btn {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .subpart-add-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Full Cart & Checkout Drawer Screen */
+    .cart-screen {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-phone);
+      z-index: 42;
+      display: flex;
+      flex-direction: column;
+      padding-top: 52px;
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    @media (max-width: 480px) {
+      .cart-screen {
+        padding-top: 16px;
+      }
+    }
+
+    .cart-screen.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-header {
+      padding: 4px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 54px 20px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-empty svg {
+      width: 44px;
+      height: 44px;
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    .cart-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .cart-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cart-item-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-item-price {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .qty-num {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-option {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pay-option.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .cart-footer {
+      padding: 14px 20px 10px;
+      border-top: 1px solid var(--border);
+      background: var(--sheet-bg);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-row.total {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    .order-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 46px 20px;
+      gap: 12px;
+    }
+
+    .order-success.visible {
+      display: flex;
+    }
+
+    .success-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.16);
+      border: 2px solid #22c55e;
+      color: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 99px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body data-theme="red-black">
@@ -1116,6 +1515,16 @@
           <p>استعرض السيارة ثلاثية الأبعاد وقطعها الداخلية</p>
         </div>
         <div class="home-header-actions">
+          <div class="cart-btn-wrap">
+            <button class="circle-btn" id="btn-cart-home" title="سلة قطع الغيار">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
+            </button>
+            <span class="cart-badge" id="cart-badge-home">0</span>
+          </div>
           <button class="circle-btn" id="btn-theme-home" title="تبديل النمط (أحمر وأسود / أسود وأبيض)">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/>
@@ -1187,6 +1596,16 @@
           </button>
 
           <div class="floating-group">
+            <div class="cart-btn-wrap">
+              <button class="circle-btn" id="btn-cart-viewer" title="سلة قطع الغيار">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="21" r="1"/>
+                  <circle cx="20" cy="21" r="1"/>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+              </button>
+              <span class="cart-badge" id="cart-badge-viewer">0</span>
+            </div>
             <button class="circle-btn" id="btn-theme-quick" title="تبديل النمط (أحمر وأسود / أسود وأبيض)">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"/>
@@ -1254,17 +1673,42 @@
                 </div>
               </div>
 
+              <div class="part-price-bar">
+                <div>
+                  <div class="price-main" id="insp-price">0 ر.س</div>
+                  <div class="price-sku" id="insp-sku">رقم القطعة: SKU</div>
+                </div>
+                <span class="stock-pill">متوفر للشحن</span>
+              </div>
+
               <p class="detail-desc" id="insp-desc"></p>
 
-              <button class="uber-btn-primary" id="btn-isolate">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7"/>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                  <line x1="11" y1="8" x2="11" y2="14"/>
-                  <line x1="8" y1="11" x2="14" y2="11"/>
-                </svg>
-                <span id="btn-isolate-text">عزل القطعة ومعاينتها 3D</span>
-              </button>
+              <div class="detail-actions-row">
+                <button class="uber-btn-primary" id="btn-add-main-cart">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                  </svg>
+                  <span>أضف للسلة</span>
+                </button>
+                <button class="uber-btn-secondary" id="btn-isolate">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                  <span id="btn-isolate-text">عزل القطعة 3D</span>
+                </button>
+              </div>
+
+              <div class="subparts-section" id="subparts-section">
+                <div class="subparts-title">
+                  <strong>الأجزاء المكونة للقطعة</strong>
+                  <span id="subparts-count">اضغط على أي جزء لمعاينته</span>
+                </div>
+                <div id="subparts-list"></div>
+              </div>
+
               <button class="uber-btn-secondary" id="btn-show-all">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -1418,6 +1862,54 @@
       </section>
     </div>
 
+    <!-- =====================================
+         SCREEN 3: SHOPPING CART & CHECKOUT
+         ===================================== -->
+    <div class="cart-screen" id="cart-screen">
+      <div class="cart-header">
+        <h2>سلة قطع الغيار</h2>
+        <button class="circle-btn" id="btn-close-cart" title="إغلاق السلة">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cart-body" id="cart-body">
+        <div id="cart-items-container"></div>
+        <div class="order-success" id="order-success">
+          <div class="success-circle">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3 style="font-size:18px;font-weight:700;">تم تأكيد طلبك بنجاح</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;" id="order-success-msg">رقم الطلب #CV-4092 • التوصيل المتوقع خلال 24 ساعة.</p>
+          <button class="uber-btn-primary" id="btn-order-done" style="margin-top:8px;">متابعة استكشاف السيارات</button>
+        </div>
+      </div>
+
+      <div class="cart-footer" id="cart-footer">
+        <div class="pay-methods" id="pay-methods">
+          <button class="pay-option active" data-pay="card">مدى / Apple Pay</button>
+          <button class="pay-option" data-pay="cod">الدفع عند الاستلام</button>
+        </div>
+        <div class="summary-row">
+          <span>الشحن السريع لقطع الغيار</span>
+          <span style="color:#22c55e;font-weight:700;">مجاني</span>
+        </div>
+        <div class="summary-row total">
+          <span>الإجمالي</span>
+          <span id="cart-total-price">0 ر.س</span>
+        </div>
+        <button class="uber-btn-primary" id="btn-checkout">إتمام الشراء الآن</button>
+      </div>
+      <div class="home-indicator"><span></span></div>
+    </div>
+
+    <div class="toast" id="toast">تمت الإضافة إلى السلة</div>
+
     <input type="file" id="file-input" accept=".glb,.gltf" />
   </div>
 
@@ -1468,6 +1960,81 @@
         'https://cdn.jsdelivr.net/gh/KhronosGroupArchives/glTF-Sample-Models@main/2.0/GearboxAssy/glTF-Binary/GearboxAssy.glb'
       ]
     };
+
+    const PARTS_CATALOG = {
+      engine: {
+        price: 34500,
+        sku: 'ENG-V12-950',
+        subParts: [
+          { id: 'eng-block', name: 'كتلة الأسطوانات (Engine Block)', sku: 'ENG-BLK-01', price: 12500, meshSlice: 0 },
+          { id: 'eng-pistons', name: 'المكابس وأذرع التوصيل (Pistons & Rods)', sku: 'ENG-PST-08', price: 3800, meshSlice: 1 },
+          { id: 'eng-crank', name: 'عمود الكرنك (Crankshaft)', sku: 'ENG-CRK-02', price: 5400, meshSlice: 2 },
+          { id: 'eng-head', name: 'رأس المحرك والصمامات (Cylinder Head)', sku: 'ENG-HED-04', price: 6900, meshSlice: 3 },
+          { id: 'eng-injectors', name: 'شمعات الاحتراق والبخاخات (Injectors)', sku: 'ENG-INJ-08', price: 1450, meshSlice: 4 },
+          { id: 'eng-pump', name: 'مضخة الزيت والتبريد (Oil & Water Pump)', sku: 'ENG-PMP-03', price: 1950, meshSlice: 5 }
+        ]
+      },
+      gearbox: {
+        price: 21800,
+        sku: 'GBX-DCT-07',
+        subParts: [
+          { id: 'gbx-gears', name: 'مجموعة التروس الرئيسية (Main Gear Set)', sku: 'GBX-GRS-07', price: 7200, meshSlice: 0 },
+          { id: 'gbx-clutch', name: 'القابض المزدوج (Dual Clutch Pack)', sku: 'GBX-CLT-02', price: 4850, meshSlice: 1 },
+          { id: 'gbx-shaft', name: 'عمود الإدارة الرئيسي (Drive Shaft)', sku: 'GBX-SHF-01', price: 3100, meshSlice: 2 },
+          { id: 'gbx-housing', name: 'هيكل علبة التروس (Gearbox Housing)', sku: 'GBX-HSG-01', price: 4400, meshSlice: 3 }
+        ]
+      },
+      battery: {
+        price: 1250,
+        sku: 'BAT-12V-AGM',
+        subParts: [
+          { id: 'bat-cell', name: 'خلايا الليثيوم AGM 12V', sku: 'BAT-CEL-01', price: 950 },
+          { id: 'bat-term', name: 'أقطاب وكوابل التوصيل النحاسية', sku: 'BAT-TRM-02', price: 240 }
+        ]
+      },
+      radiator: {
+        price: 2900,
+        sku: 'RAD-CLG-02',
+        subParts: [
+          { id: 'rad-core', name: 'قلب الراديتر الألمنيوم', sku: 'RAD-COR-01', price: 1650 },
+          { id: 'rad-fans', name: 'مراوح التبريد المزدوجة', sku: 'RAD-FAN-02', price: 890 },
+          { id: 'rad-thermo', name: 'بلف الحرارة (Thermostat)', sku: 'RAD-THM-01', price: 320 }
+        ]
+      },
+      exhaust: {
+        price: 6400,
+        sku: 'EXH-TI-03',
+        subParts: [
+          { id: 'exh-muffler', name: 'كاتم الصوت الرياضي (Muffler)', sku: 'EXH-MUF-01', price: 2800 },
+          { id: 'exh-cat', name: 'المحول الحفاز (Catalytic Converter)', sku: 'EXH-CAT-02', price: 2150 },
+          { id: 'exh-tips', name: 'مخارج العادم التيتانيوم', sku: 'EXH-TIP-03', price: 1100 }
+        ]
+      },
+      fuel: {
+        price: 3200,
+        sku: 'FUL-TNK-86',
+        subParts: [
+          { id: 'ful-pump', name: 'طرمبة البنزين عالية الضغط', sku: 'FUL-PMP-01', price: 1350 },
+          { id: 'ful-filter', name: 'فلتر الوقود الرياضي', sku: 'FUL-FLT-02', price: 290 }
+        ]
+      },
+      wheels: {
+        price: 14800,
+        sku: 'WHL-CCM-20',
+        subParts: [
+          { id: 'whl-disc', name: 'أقراص المكابح كربون-سيراميك', sku: 'BRK-DSC-04', price: 6800 },
+          { id: 'whl-pads', name: 'فحمات الفرامل الرياضية (Brake Pads)', sku: 'BRK-PAD-04', price: 1450 },
+          { id: 'whl-caliper', name: 'كليبرات المكابح 6 بساتم', sku: 'BRK-CAL-04', price: 4200 }
+        ]
+      },
+      body: { price: 19500, sku: 'BDY-ALU-01', subParts: [] },
+      glass: { price: 4900, sku: 'GLS-LAM-01', subParts: [] },
+      interior: { price: 11200, sku: 'INT-SPT-01', subParts: [] }
+    };
+
+    const cartItems = [];
+    let selectedPayMethod = 'card';
+    let toastTimer = null;
 
     const CAR_FLEET = [
       {
@@ -2293,10 +2860,16 @@
       inspTitle.textContent = part.name;
       inspCategory.textContent = part.category;
       inspDesc.textContent = part.desc;
+
+      const meta = PARTS_CATALOG[part.id] || { price: 1500, sku: 'PRT-3D-01', subParts: [] };
+      document.getElementById('insp-price').textContent = `${meta.price.toLocaleString('en-US')} ر.س`;
+      document.getElementById('insp-sku').textContent = `رقم القطعة: ${meta.sku}`;
+      renderSubParts(part, meta.subParts || []);
+
       partsListView.style.display = 'none';
       detailView.classList.add('visible');
 
-      btnIsolateText.textContent = isIsolated ? 'إظهار السيارة بالكامل' : 'عزل القطعة ومعاينتها 3D';
+      btnIsolateText.textContent = isIsolated ? 'إظهار السيارة' : 'عزل القطعة 3D';
 
       if (focusCamera) {
         const box = new THREE.Box3();
@@ -2473,7 +3046,205 @@
       carRoot.visible = true;
       registeredParts.forEach((part) => part.objects.forEach((obj) => (obj.visible = true)));
       setBodyOpacity(Number(sliderOpacity.value));
-      btnIsolateText.textContent = 'عزل القطعة ومعاينتها 3D';
+      btnIsolateText.textContent = 'عزل القطعة 3D';
+    }
+
+    // --- Sub-Parts Rendering & 3D Highlighting ---
+    function highlightCadSubPartSlice(sliceIndex, totalSlices) {
+      if (!activePartStageMeshes.length) return;
+      activePartStageMeshes.forEach(({ mesh }, idx) => {
+        if (!mesh.material) return;
+        const belongs = idx % totalSlices === sliceIndex % totalSlices;
+        if (!mesh.userData.origColor && mesh.material.color) {
+          mesh.userData.origColor = mesh.material.color.clone();
+        }
+        if (belongs) {
+          mesh.material.color.setHex(0xef4444);
+          mesh.material.emissive = new THREE.Color(0x7f1d1d);
+          mesh.material.emissiveIntensity = 0.55;
+        } else if (mesh.userData.origColor) {
+          mesh.material.color.copy(mesh.userData.origColor);
+          mesh.material.emissive = new THREE.Color(0x000000);
+          mesh.material.emissiveIntensity = 0;
+        }
+        mesh.material.needsUpdate = true;
+      });
+    }
+
+    function renderSubParts(mainPart, subParts) {
+      const section = document.getElementById('subparts-section');
+      const list = document.getElementById('subparts-list');
+      const countEl = document.getElementById('subparts-count');
+
+      if (!subParts || subParts.length === 0) {
+        section.classList.remove('visible');
+        list.innerHTML = '';
+        return;
+      }
+
+      section.classList.add('visible');
+      countEl.textContent = `${subParts.length} مكونات فرعية`;
+      list.innerHTML = '';
+
+      subParts.forEach((sp, idx) => {
+        const card = document.createElement('div');
+        card.className = 'subpart-card';
+        card.innerHTML = `
+          <div class="subpart-info">
+            <div class="subpart-name">${sp.name}</div>
+            <div class="subpart-meta">${sp.sku} • ${sp.price.toLocaleString('en-US')} ر.س</div>
+          </div>
+          <button class="subpart-add-btn" type="button">+ أضف</button>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.subpart-add-btn')) return;
+          list.querySelectorAll('.subpart-card').forEach((c) => c.classList.remove('active'));
+          card.classList.add('active');
+
+          if (PART_MODEL_URLS[mainPart.id]) {
+            const doHighlight = () => {
+              setExplode(42);
+              highlightCadSubPartSlice(idx, subParts.length);
+            };
+            if (!partStageRoot.visible) {
+              openDedicatedPartStage(mainPart.id);
+              setTimeout(doHighlight, 450);
+            } else {
+              doHighlight();
+            }
+          }
+        });
+
+        card.querySelector('.subpart-add-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          addToCart({
+            id: `${activeCarId}_${sp.id}`,
+            name: sp.name,
+            sku: sp.sku,
+            price: sp.price,
+            carName: document.getElementById('car-badge-text').textContent
+          });
+        });
+
+        list.appendChild(card);
+      });
+    }
+
+    // --- Shopping Cart Logic ---
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function updateCartBadges() {
+      const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+      ['cart-badge-home', 'cart-badge-viewer'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.textContent = totalQty;
+        el.classList.toggle('visible', totalQty > 0);
+      });
+    }
+
+    function addToCart(item) {
+      const existing = cartItems.find((i) => i.id === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cartItems.push({ ...item, qty: 1 });
+      }
+      updateCartBadges();
+      renderCart();
+      showToast(`تمت إضافة "${item.name}" للسلة`);
+    }
+
+    function renderCart() {
+      const containerEl = document.getElementById('cart-items-container');
+      const footerEl = document.getElementById('cart-footer');
+      const successEl = document.getElementById('order-success');
+      successEl.classList.remove('visible');
+
+      if (cartItems.length === 0) {
+        containerEl.innerHTML = `
+          <div class="cart-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <div style="font-size:15px;font-weight:700;color:var(--text);">سلة قطع الغيار فارغة</div>
+            <div style="font-size:12.5px;">اختر أي قطعة أو مكون فرعي من السيارة لإضافته هنا</div>
+          </div>
+        `;
+        footerEl.style.display = 'none';
+        return;
+      }
+
+      footerEl.style.display = 'block';
+      containerEl.innerHTML = '';
+      let total = 0;
+
+      cartItems.forEach((item, index) => {
+        total += item.price * item.qty;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-sub">${item.carName} • ${item.sku}</div>
+            </div>
+            <button class="qty-btn" data-remove="${index}" title="حذف">×</button>
+          </div>
+          <div class="cart-item-bottom">
+            <div class="cart-item-price">${(item.price * item.qty).toLocaleString('en-US')} ر.س</div>
+            <div class="qty-control">
+              <button class="qty-btn" data-dec="${index}">-</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" data-inc="${index}">+</button>
+            </div>
+          </div>
+        `;
+        containerEl.appendChild(row);
+      });
+
+      document.getElementById('cart-total-price').textContent = `${total.toLocaleString('en-US')} ر.س`;
+
+      containerEl.querySelectorAll('[data-inc]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cartItems[Number(b.dataset.inc)].qty += 1;
+          updateCartBadges();
+          renderCart();
+        });
+      });
+      containerEl.querySelectorAll('[data-dec]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = Number(b.dataset.dec);
+          if (cartItems[i].qty > 1) cartItems[i].qty -= 1;
+          else cartItems.splice(i, 1);
+          updateCartBadges();
+          renderCart();
+        });
+      });
+      containerEl.querySelectorAll('[data-remove]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cartItems.splice(Number(b.dataset.remove), 1);
+          updateCartBadges();
+          renderCart();
+        });
+      });
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cart-screen').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-screen').classList.remove('open');
     }
 
     function resetView() {
@@ -2527,6 +3298,45 @@
     btnReset.addEventListener('click', resetView);
     btnIsolate.addEventListener('click', toggleIsolate);
     btnShowAll.addEventListener('click', showAllParts);
+
+    document.getElementById('btn-add-main-cart').addEventListener('click', () => {
+      if (!selectedPart) return;
+      const meta = PARTS_CATALOG[selectedPart.id] || { price: 1500, sku: 'PRT-3D-01' };
+      addToCart({
+        id: `${activeCarId}_${selectedPart.id}`,
+        name: selectedPart.name,
+        sku: meta.sku,
+        price: meta.price,
+        carName: document.getElementById('car-badge-text').textContent
+      });
+    });
+
+    document.getElementById('btn-cart-home').addEventListener('click', openCart);
+    document.getElementById('btn-cart-viewer').addEventListener('click', openCart);
+    document.getElementById('btn-close-cart').addEventListener('click', closeCart);
+
+    document.getElementById('pay-methods').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pay-option');
+      if (!btn) return;
+      selectedPayMethod = btn.dataset.pay;
+      document.querySelectorAll('.pay-option').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+
+    document.getElementById('btn-checkout').addEventListener('click', () => {
+      if (cartItems.length === 0) return;
+      const orderNum = `CV-${Math.floor(1000 + Math.random() * 9000)}`;
+      const total = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
+      const payLabel = selectedPayMethod === 'card' ? 'مدى / Apple Pay' : 'الدفع عند الاستلام';
+      document.getElementById('order-success-msg').textContent =
+        `رقم الطلب #${orderNum} • الإجمالي ${total.toLocaleString('en-US')} ر.س (${payLabel}) • التوصيل المتوقع خلال 24 ساعة.`;
+      cartItems.length = 0;
+      updateCartBadges();
+      document.getElementById('cart-items-container').innerHTML = '';
+      document.getElementById('cart-footer').style.display = 'none';
+      document.getElementById('order-success').classList.add('visible');
+    });
+
+    document.getElementById('btn-order-done').addEventListener('click', closeCart);
     btnBackList.addEventListener('click', () => {
       showListView();
       renderPartsList(searchInput.value);
