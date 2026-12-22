@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0a0a0c" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0c'/%3E%3Cpath d='M12 40h40v-9l-6-10a5 5 0 0 0-4.3-2.5H22.3A5 5 0 0 0 18 21l-6 10v9z' fill='none' stroke='%23dc2626' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='41' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='43' cy='41' r='4.5' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <title>CarView 3D — معرض السيارات</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23dc2626'/%3E%3Cpath d='M10 41h44v-8.4L46.4 21a6 6 0 0 0-5-3H22.6a6 6 0 0 0-5 3L10 32.6V41z' fill='none' stroke='%23ffffff' stroke-width='4.6' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='42' r='4.4' fill='%23ffffff'/%3E%3Ccircle cx='45' cy='42' r='4.4' fill='%23ffffff'/%3E%3Cline x1='20' y1='30' x2='44' y2='30' stroke='%23ffffff' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>CARVIEW 3D — معرض السيارات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* Default Theme: Red & Black */
     :root {
@@ -83,7 +83,7 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: "Plus Jakarta Sans", "Almarai", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
     body {
@@ -95,6 +95,9 @@
       justify-content: center;
       overflow: hidden;
       user-select: none;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -195,29 +198,70 @@
     }
 
     .home-header {
-      padding: 4px 20px 14px;
+      padding: 8px 20px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
-    .home-brand h1 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
+    .home-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--btn-primary-bg);
+      box-shadow: var(--btn-primary-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-wordmark {
+      direction: ltr;
+      text-align: right;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
       color: var(--text);
     }
 
-    .home-brand p {
-      font-size: 12.5px;
+    .brand-3d {
+      color: var(--accent-bright);
+    }
+
+    body[data-theme="bw"] .brand-3d {
       color: var(--muted);
-      margin-top: 2px;
+    }
+
+    .brand-copy span.brand-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
     }
 
     .home-header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .home-controls {
@@ -270,15 +314,16 @@
 
     .car-menu-card {
       background: var(--card-bg);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 13px;
-      margin-bottom: 11px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.16s var(--spring-snappy), border-color 0.18s ease, background 0.18s ease;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      flex-direction: row;
+      align-items: center;
+      gap: 11px;
     }
 
     .car-menu-card:hover {
@@ -286,33 +331,20 @@
       background: var(--surface);
     }
 
-    .car-menu-card.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    }
-
     .car-menu-card:active {
       transform: scale(0.985);
     }
 
-    .car-card-top {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
     .car-photo-wrap {
-      width: 108px;
-      height: 66px;
-      border-radius: 13px;
+      width: 96px;
+      height: 62px;
+      border-radius: 12px;
       background: #121216;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       flex-shrink: 0;
       color: var(--text);
     }
@@ -325,8 +357,7 @@
       transition: transform 0.35s var(--spring-smooth);
     }
 
-    .car-menu-card:hover .car-photo,
-    .car-menu-card.selected .car-photo {
+    .car-menu-card:hover .car-photo {
       transform: scale(1.06);
     }
 
@@ -336,30 +367,19 @@
       color: #e4e4e7;
     }
 
-    .car-color-dot {
-      position: absolute;
-      bottom: 5px;
-      left: 5px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-    }
-
     .car-card-info {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .car-card-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text);
-      line-height: 1.25;
+      line-height: 1.3;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -368,44 +388,24 @@
     }
 
     .car-card-spec {
-      font-size: 11px;
+      font-size: 11.5px;
+      font-weight: 500;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .car-card-meta-row {
-      display: flex;
+    .car-card-price {
+      display: inline-flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
       margin-top: 2px;
     }
 
-    .car-card-eta {
-      font-size: 10px;
-      font-weight: 600;
-      color: #22c55e;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    body[data-theme="bw"] .car-card-eta {
-      color: #16a34a;
-    }
-
-    .car-price-inline {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 3px;
-      flex-shrink: 0;
-    }
-
     .car-price-num {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       color: var(--text);
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
@@ -413,102 +413,56 @@
     }
 
     .car-price-cur {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--accent-text);
-    }
-
-    .car-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 9px;
-      border-top: 1px solid var(--border);
-    }
-
-    .car-tags {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .car-badge-pill {
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border: 1px solid var(--accent-border);
-    }
-
-    .car-badge-subtle {
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 99px;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .car-card-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .car-action-inspect {
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 5px 9px;
       font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: transform 0.16s var(--spring-snappy), border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .car-action-inspect:hover {
-      border-color: var(--accent);
-      background: var(--surface-hover);
-    }
-
-    .car-action-inspect svg {
-      width: 13px;
-      height: 13px;
-      color: var(--accent-bright);
+      color: var(--muted);
     }
 
     .car-action-order {
       border: none;
       background: var(--btn-primary-bg);
       color: var(--btn-primary-text);
-      border-radius: 9px;
-      padding: 6px 11px;
-      font-size: 11px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 99px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
       transition: transform 0.16s var(--spring-snappy), filter 0.15s ease;
     }
 
     body[data-theme="bw"] .car-action-order {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
-    .car-action-order:active,
-    .car-action-inspect:active {
-      transform: scale(0.94);
+    .car-action-order:active {
+      transform: scale(0.93);
+    }
+
+    .upload-inline-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .upload-inline-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--surface);
     }
 
     .active-order-banner {
@@ -516,7 +470,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: 0 20px 10px;
+      margin: 0 20px 12px;
       padding: 10px 14px;
       border-radius: 14px;
       background: var(--surface);
@@ -545,7 +499,7 @@
     }
 
     .active-order-text {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
@@ -554,7 +508,7 @@
     }
 
     .active-order-link {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--accent-text);
       display: inline-flex;
@@ -563,61 +517,30 @@
       flex-shrink: 0;
     }
 
-    .home-sticky-dock {
-      padding: 11px 20px 9px;
-      border-top: 1px solid var(--border);
-      background: var(--nav-bg);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
-    }
-
-    .home-sticky-dock .uber-btn-primary {
-      flex: 1 1 auto;
-      width: auto;
-      min-width: 0;
-      height: 48px;
-      font-size: 12.5px;
-      padding: 0 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .home-sticky-dock .home-dock-3d {
-      width: auto;
-      flex: 0 0 auto;
-      height: 48px;
-      padding: 0 15px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
     .viewer-car-cta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       background: var(--surface);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 8px 10px;
-      margin-bottom: 11px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
     }
 
     .viewer-car-cta-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
       flex: 1;
     }
 
     .viewer-cta-thumb {
-      width: 52px;
-      height: 34px;
-      border-radius: 8px;
+      width: 56px;
+      height: 36px;
+      border-radius: 9px;
       object-fit: cover;
       background: #121216;
       border: 1px solid var(--border);
@@ -629,16 +552,19 @@
     }
 
     .viewer-cta-name {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      direction: ltr;
+      text-align: right;
     }
 
     .viewer-cta-sub {
-      font-size: 11px;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -649,19 +575,20 @@
       border: none;
       background: var(--btn-primary-bg);
       color: var(--btn-primary-text);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 11.5px;
+      border-radius: 99px;
+      height: 34px;
+      padding: 0 14px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
       transition: transform 0.15s var(--spring-snappy), filter 0.15s ease;
     }
 
     body[data-theme="bw"] .viewer-cta-btn {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .viewer-cta-btn:active {
@@ -791,7 +718,7 @@
 
     .floating-bottom-canvas {
       position: absolute;
-      bottom: 28px;
+      bottom: 30px;
       left: 16px;
       right: 16px;
       display: flex;
@@ -2322,19 +2249,22 @@
     <div class="home-screen" id="home-screen">
       <header class="home-header">
         <div class="home-brand">
-          <h1>اختر سيارتك</h1>
-          <p>اطلب سيارتك بالكامل أو افحصها ثلاثية الأبعاد</p>
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 20.5h22v-4.2l-3.8-5.8A3 3 0 0 0 20.7 9H11.3a3 3 0 0 0-2.5 1.5L5 16.3v4.2z"/>
+              <circle cx="9.5" cy="21" r="2.2" fill="currentColor"/>
+              <circle cx="22.5" cy="21" r="2.2" fill="currentColor"/>
+              <path d="M10 15h12"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-wordmark">CARVIEW <span class="brand-3d">3D</span></div>
+            <span class="brand-sub">اختر سيارتك</span>
+          </div>
         </div>
         <div class="home-header-actions">
-          <button class="circle-btn" id="btn-upload-home" title="رفع مجسم سيارة خاص (.GLB)">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-          </button>
           <div class="cart-btn-wrap">
-            <button class="circle-btn" id="btn-cart-home" title="سلة المشتريات والطلبات">
+            <button class="circle-btn" id="btn-cart-home" title="السلة والطلبات">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="9" cy="21" r="1"/>
                 <circle cx="20" cy="21" r="1"/>
@@ -2343,7 +2273,7 @@
             </button>
             <span class="cart-badge" id="cart-badge-home">0</span>
           </div>
-          <button class="circle-btn" id="btn-theme-home" title="تبديل النمط (أحمر وأسود / أسود وأبيض)">
+          <button class="circle-btn" id="btn-theme-home" title="تبديل النمط">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/>
               <path d="M12 3v18"/>
@@ -2359,11 +2289,11 @@
             <circle cx="11" cy="11" r="8"/>
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input type="text" id="home-search-input" placeholder="ابحث عن سيارة... (Ferrari, Pista, GT)" />
+          <input type="text" id="home-search-input" placeholder="ابحث عن سيارة..." />
         </div>
 
         <div class="filter-chips" id="filter-chips">
-          <button class="filter-chip active" data-filter="all">الكل (5)</button>
+          <button class="filter-chip active" data-filter="all">الكل</button>
           <button class="filter-chip" data-filter="رياضية">رياضية</button>
           <button class="filter-chip" data-filter="حلبة">حلبة</button>
           <button class="filter-chip" data-filter="فاخرة">فاخرة</button>
@@ -2374,10 +2304,10 @@
       <div class="active-order-banner" id="active-order-banner">
         <div class="active-order-left">
           <span class="live-dot"></span>
-          <span class="active-order-text" id="active-order-text">طلب نشط • قيد التجهيز</span>
+          <span class="active-order-text" id="active-order-text">طلب نشط</span>
         </div>
         <span class="active-order-link">
-          <span>التفاصيل</span>
+          <span>متابعة</span>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
@@ -2386,17 +2316,6 @@
 
       <div class="home-cars-scroll" id="home-cars-list"></div>
 
-      <div class="home-sticky-dock">
-        <button class="uber-btn-primary" id="btn-home-order-car">اطلب السيارة المختارة</button>
-        <button class="uber-btn-secondary home-dock-3d" id="btn-home-inspect-3d" title="فحص السيارة ثلاثية الأبعاد">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-            <line x1="12" y1="22.08" x2="12" y2="12"/>
-          </svg>
-          <span>3D</span>
-        </button>
-      </div>
       <div class="home-indicator"><span></span></div>
     </div>
 
@@ -2463,7 +2382,7 @@
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
-            <span id="car-badge-text">Ferrari 458 Italia</span>
+            <span>إعادة ضبط</span>
           </button>
         </div>
       </div>
@@ -2492,7 +2411,7 @@
                   <circle cx="11" cy="11" r="8"/>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 </svg>
-                <input type="text" id="search-input" placeholder="ابحث عن قطعة... (محرك، بطارية، عادم)" />
+                <input type="text" id="search-input" placeholder="ابحث عن قطعة..." />
               </div>
 
               <div class="section-heading">
@@ -2790,15 +2709,11 @@
       </div>
 
       <div class="cart-footer" id="cart-footer">
-        <div class="summary-row">
-          <span id="cart-shipping-label">توصيل مؤمّن ومجاني</span>
-          <span style="color:#22c55e;font-weight:700;">مجاني</span>
-        </div>
         <div class="summary-row total">
-          <span>الإجمالي (شامل الضريبة)</span>
+          <span>الإجمالي</span>
           <span id="cart-total-price">0 ر.س</span>
         </div>
-        <button class="uber-btn-primary" id="btn-checkout" type="button">تأكيد الطلب الآن</button>
+        <button class="uber-btn-primary" id="btn-checkout" type="button">تأكيد الطلب</button>
       </div>
       <div class="home-indicator"><span></span></div>
     </div>
@@ -2940,18 +2855,16 @@
       {
         id: 'hyper-concept-red',
         modelKey: 'concept',
-        name: 'HyperConcept GT-X (Ultra HD)',
-        shortName: 'HyperConcept GT-X',
+        name: 'HyperConcept GT-X',
         category: 'رياضية',
         year: '2026',
         price: 1450000,
         sku: 'CAR-GTX-26',
-        eta: 'تسليم خلال 48 ساعة • ضمان 5 سنوات',
         paintName: 'أحمر كرزي',
         image: 'images/cars/hyper-concept-red.jpg',
-        spec: 'V12 هجين • 950 حصان • دقة Ultra HD',
+        spec: 'V12 هجين • 950 حصان',
         engineTitle: 'محرك V12 هجين فائق الأداء',
-        engineShort: '950 حصان • دقة استوديو Ultra HD',
+        engineShort: '950 حصان • دقة عالية',
         color: '#b91c1c',
         useOriginalPaint: true,
         metalness: 0.65,
@@ -2962,16 +2875,14 @@
       {
         id: 'hyper-concept-stealth',
         modelKey: 'concept',
-        name: 'HyperConcept Stealth Black',
-        shortName: 'Stealth Black',
+        name: 'Stealth Black GT',
         category: 'حلبة',
         year: '2026',
         price: 1680000,
         sku: 'CAR-STL-26',
-        eta: 'تسليم فوري • إصدار الحلبات',
         paintName: 'أسود كربوني',
         image: 'images/cars/hyper-concept-stealth.jpg',
-        spec: 'أسود كربوني • 1020 حصان • حلبات',
+        spec: 'V12 تيربو • 1020 حصان',
         engineTitle: 'محرك V12 توين تيربو كربوني',
         engineShort: '1020 حصان • نسخة الحلبات',
         color: '#141418',
@@ -2985,15 +2896,13 @@
         id: 'ferrari-458',
         modelKey: 'ferrari',
         name: 'Ferrari 458 Italia',
-        shortName: 'Ferrari 458 Italia',
         category: 'رياضية',
         year: '2024',
         price: 1120000,
         sku: 'CAR-458-24',
-        eta: 'جاهزة للتسليم • فحص وكالة معتمد',
         paintName: 'أحمر إيطالي',
         image: 'images/cars/ferrari-458.jpg',
-        spec: 'V8 سعة 4.5 لتر • 570 حصان',
+        spec: 'V8 طبيعي • 570 حصان',
         engineTitle: 'محرك V8 سعة 4.5 لتر',
         engineShort: '570 حصان • تنفس طبيعي',
         color: '#cc1111',
@@ -3006,18 +2915,16 @@
       {
         id: 'hyper-concept-pearl',
         modelKey: 'concept',
-        name: 'HyperConcept Pearl Edition',
-        shortName: 'Pearl Edition',
+        name: 'HyperConcept Pearl',
         category: 'فاخرة',
         year: '2026',
         price: 1390000,
         sku: 'CAR-PRL-26',
-        eta: 'تسليم خلال 48 ساعة • ضمان 5 سنوات',
         paintName: 'أبيض لؤلؤي',
         image: 'images/cars/hyper-concept-pearl.jpg',
-        spec: 'أبيض لؤلؤي • 880 حصان • هجينة',
+        spec: 'V8 هجينة • 880 حصان',
         engineTitle: 'منظومة V8 هجينة فاخرة',
-        engineShort: '880 حصان • مقصورة فائقة الدقة',
+        engineShort: '880 حصان • مقصورة فاخرة',
         color: '#eceef2',
         useOriginalPaint: false,
         metalness: 0.4,
@@ -3028,16 +2935,14 @@
       {
         id: 'pista-black',
         modelKey: 'ferrari',
-        name: '488 Pista Black Edition',
-        shortName: '488 Pista Black',
+        name: 'Ferrari 488 Pista',
         category: 'هجينة',
         year: '2025',
         price: 1540000,
         sku: 'CAR-PST-25',
-        eta: 'تسليم فوري • نسخة حلبات خاصة',
         paintName: 'أسود لامع',
         image: 'images/cars/pista-black.jpg',
-        spec: 'V8 توين تيربو • 710 حصان',
+        spec: 'V8 تيربو • 710 حصان',
         engineTitle: 'محرك V8 توين تيربو 3.9L',
         engineShort: '710 حصان • شحن مزدوج',
         color: '#18181b',
@@ -3050,9 +2955,14 @@
     ];
 
     let activeCarId = CAR_FLEET[0].id;
-    let selectedHomeCarId = CAR_FLEET[0].id;
+    let customCarName = null;
     let activeTheme = 'red-black';
     let activeFilter = 'all';
+
+    function getActiveCarName() {
+      if (customCarName) return customCarName;
+      return CAR_FLEET.find((c) => c.id === activeCarId)?.name || 'CARVIEW 3D';
+    }
 
     function saveAppState() {
       try {
@@ -3271,11 +3181,11 @@
       const car = CAR_FLEET.find((c) => c.id === carId);
       if (!car) return;
       activeCarId = car.id;
+      customCarName = null;
 
       selectedPart = null;
       showListView();
       switchTab('tab-parts');
-      document.getElementById('car-badge-text').textContent = car.name;
 
       homeScreen.classList.add('hidden');
       document.getElementById('phone-frame').classList.remove('menu-open');
@@ -3318,7 +3228,6 @@
         eng.shortDesc = car.engineShort;
       }
 
-      document.getElementById('car-badge-text').textContent = car.name;
       renderPartsList(searchInput.value);
 
       targetGoal = new THREE.Vector3(0, 0.55, 0);
@@ -3333,15 +3242,8 @@
       if (!car || !img || !nameEl || !subEl) return;
       img.src = car.image;
       img.alt = car.name;
-      nameEl.textContent = car.shortName || car.name;
-      subEl.textContent = `${selectedPaintName} • ${car.price.toLocaleString('en-US')} ر.س`;
-    }
-
-    function updateHomeOrderDock() {
-      const car = CAR_FLEET.find((c) => c.id === selectedHomeCarId) || CAR_FLEET[0];
-      const btn = document.getElementById('btn-home-order-car');
-      if (!car || !btn) return;
-      btn.textContent = `اطلب ${car.shortName} • ${car.price.toLocaleString('en-US')} ر.س`;
+      nameEl.textContent = car.name;
+      subEl.textContent = `${car.price.toLocaleString('en-US')} ر.س`;
     }
 
     function renderActiveOrderBanner() {
@@ -3353,7 +3255,7 @@
         return;
       }
       const latest = savedOrders[0];
-      textEl.textContent = `طلب نشط #${latest.id} • ${latest.status}`;
+      textEl.textContent = `طلب نشط #${latest.id}`;
       banner.classList.add('visible');
     }
 
@@ -3369,7 +3271,7 @@
         name: car.name,
         sku: car.sku,
         price: car.price,
-        carName: `سيارة كاملة • ${paintLabel} • ${car.eta}`
+        carName: `سيارة كاملة • ${paintLabel}`
       }, openCheckoutNow);
       if (openCheckoutNow) {
         switchCartTab('cart');
@@ -3389,95 +3291,69 @@
         return matchesCat && matchesQuery;
       });
 
-      if (filtered.length > 0 && !filtered.some((c) => c.id === selectedHomeCarId)) {
-        selectedHomeCarId = filtered[0].id;
-      }
-
       homeCarsList.innerHTML = '';
 
       if (filtered.length === 0) {
         homeCarsList.innerHTML = `
           <div class="cart-empty" style="padding:36px 16px;">
-            <div style="font-size:14px;font-weight:700;color:var(--text);">لا توجد سيارات مطابقة للبحث</div>
-            <div style="font-size:12px;">جرّب البحث باسم آخر أو اختر تصنيف "الكل"</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);">لا توجد سيارات مطابقة</div>
+            <div style="font-size:12px;">جرّب البحث باسم آخر</div>
           </div>
         `;
-        return;
-      }
-
-      filtered.forEach((car, idx) => {
-        const isSelected = car.id === selectedHomeCarId;
-        const card = document.createElement('div');
-        card.className = 'car-menu-card' + (isSelected ? ' selected' : '');
-        card.style.setProperty('--i', idx);
-        card.dataset.carId = car.id;
-        card.innerHTML = `
-          <div class="car-card-top">
+      } else {
+        filtered.forEach((car, idx) => {
+          const card = document.createElement('div');
+          card.className = 'car-menu-card';
+          card.style.setProperty('--i', idx);
+          card.dataset.carId = car.id;
+          card.innerHTML = `
             <div class="car-photo-wrap">
               <img class="car-photo" src="${car.image}" alt="${car.name}" loading="lazy" />
-              <span class="car-color-dot" style="background:${car.color}"></span>
             </div>
             <div class="car-card-info">
               <div class="car-card-title">${car.name}</div>
               <div class="car-card-spec">${car.spec}</div>
-              <div class="car-card-meta-row">
-                <span class="car-price-inline">
-                  <span class="car-price-num">${car.price.toLocaleString('en-US')}</span>
-                  <span class="car-price-cur">ر.س</span>
-                </span>
-                <span class="car-card-eta">${car.eta.split('•')[0].trim()}</span>
+              <div class="car-card-price">
+                <span class="car-price-num">${car.price.toLocaleString('en-US')}</span>
+                <span class="car-price-cur">ر.س</span>
               </div>
             </div>
-          </div>
-          <div class="car-card-footer">
-            <div class="car-tags">
-              <span class="car-badge-pill">${car.category}</span>
-              <span class="car-badge-subtle">${car.year}</span>
-            </div>
-            <div class="car-card-actions">
-              <button class="car-action-inspect" data-action="inspect" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                </svg>
-                <span>فحص 3D</span>
-              </button>
-              <button class="car-action-order" data-action="order" type="button">اطلب السيارة</button>
-            </div>
-          </div>
-        `;
+            <button class="car-action-order" data-action="order" type="button">اطلب</button>
+          `;
 
-        const imgEl = card.querySelector('.car-photo');
-        imgEl.addEventListener('error', () => {
-          imgEl.replaceWith(Object.assign(document.createElement('div'), {
-            className: 'car-photo-fallback',
-            innerHTML: ICONS.car
-          }));
-        });
-
-        card.addEventListener('click', () => {
-          selectedHomeCarId = car.id;
-          homeCarsList.querySelectorAll('.car-menu-card').forEach((el) => {
-            el.classList.toggle('selected', el.dataset.carId === car.id);
+          const imgEl = card.querySelector('.car-photo');
+          imgEl.addEventListener('error', () => {
+            imgEl.replaceWith(Object.assign(document.createElement('div'), {
+              className: 'car-photo-fallback',
+              innerHTML: ICONS.car
+            }));
           });
-          updateHomeOrderDock();
+
+          card.addEventListener('click', () => openCarViewer(car.id));
+
+          card.querySelector('[data-action="order"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            orderWholeCar(car.id, true);
+          });
+
+          homeCarsList.appendChild(card);
         });
+      }
 
-        card.querySelector('[data-action="inspect"]').addEventListener('click', (e) => {
-          e.stopPropagation();
-          selectedHomeCarId = car.id;
-          openCarViewer(car.id);
-        });
+      const uploadBtn = document.createElement('button');
+      uploadBtn.type = 'button';
+      uploadBtn.className = 'upload-inline-btn';
+      uploadBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <span>رفع مجسم سيارة (.GLB)</span>
+      `;
+      uploadBtn.addEventListener('click', () => fileInput.click());
+      homeCarsList.appendChild(uploadBtn);
 
-        card.querySelector('[data-action="order"]').addEventListener('click', (e) => {
-          e.stopPropagation();
-          selectedHomeCarId = car.id;
-          orderWholeCar(car.id, true);
-        });
-
-        homeCarsList.appendChild(card);
-      });
-
-      updateHomeOrderDock();
       renderActiveOrderBanner();
     }
 
@@ -3808,7 +3684,7 @@
             makePart('radiator', ICONS.radiator, 'الراديتر ونظام التبريد', 'قطعة داخلية', true, 'مبرد أمامي بمراوح مزدوجة', 'مبرد أمامي عالي الكفاءة مع مراوح مزدوجة للحفاظ على درجة حرارة المحرك المثالية.', [map.radiatorGroup], new THREE.Vector3(0, 0.35, -1.1)),
             makePart('exhaust', ICONS.exhaust, 'نظام العادم الرياضي', 'قطعة داخلية', true, 'مخارج رياضية خلفية', 'نظام عادم رياضي لتقليل الضغط العكسي وتحسين الأداء والصوت.', [map.exhaustGroup], new THREE.Vector3(0, 0.25, 1.25)),
             makePart('fuel', ICONS.fuel, 'خزان الوقود', 'قطعة داخلية', true, 'سعة 86 لتر • وسط الشاصي', 'خزان وقود مدمج في وسط الشاصي لتحقيق توزيع مثالي للوزن.', [map.fuelGroup], new THREE.Vector3(0, 0.65, 0)),
-            makePart('body', ICONS.body, 'الهيكل الخارجي (Ultra HD)', 'خارجي', false, 'طلاء Clearcoat • انسيابي', 'هيكل خارجي فائق الدقة بخامات PBR وانعكاسات استوديو حقيقية.', bodyMeshes, new THREE.Vector3(0, 0.85, 0)),
+            makePart('body', ICONS.body, 'الهيكل الخارجي', 'خارجي', false, 'طلاء لامع • انسيابي', 'هيكل خارجي عالي الدقة بخامات PBR وانعكاسات استوديو حقيقية.', bodyMeshes, new THREE.Vector3(0, 0.85, 0)),
             makePart('wheels', ICONS.wheels, 'العجلات والمكابح', 'خارجي', false, 'جنوط رياضية • كربون سيراميك', 'جنوط رياضية عالية الدقة مع أقراص مكابح كربون-سيراميك.', wheelMeshes, new THREE.Vector3(0, -0.25, 0)),
             makePart('glass', ICONS.glass, 'الزجاج والمصابيح', 'خارجي', false, 'زجاج شفاف • إضاءة LED', 'الزجاج الشفاف بتقنية Transmission والمصابيح الأمامية والخلفية.', glassMeshes, new THREE.Vector3(0, 1.05, 0)),
             makePart('interior', ICONS.interior, 'المقصورة الداخلية', 'قطعة داخلية', true, 'مقاعد رياضية ولوحة قيادة', 'المقصورة الداخلية المفصّلة مع المقاعد الرياضية والمقود والتفاصيل الدقيقة.', interiorMeshes, new THREE.Vector3(0, 0.4, 0))
@@ -3879,7 +3755,7 @@
             return makePart(`custom_${idx}`, ICONS.custom, mesh.name || `قطعة #${idx + 1}`, 'قطعة من المجسم', true, 'اضغط للمعاينة والعزل', `قطعة ثلاثية الأبعاد مستخرجة من الملف (${file.name}).`, [mesh], dir);
           });
 
-          document.getElementById('car-badge-text').textContent = file.name.replace(/\.(glb|gltf)$/i, '').slice(0, 18);
+          customCarName = file.name.replace(/\.(glb|gltf)$/i, '').slice(0, 18);
           renderPartsList();
           resetView();
           switchTab('tab-parts');
@@ -4230,7 +4106,7 @@
             name: sp.name,
             sku: sp.sku,
             price: sp.price,
-            carName: document.getElementById('car-badge-text').textContent
+            carName: getActiveCarName()
           });
         });
 
@@ -4282,8 +4158,6 @@
       });
       document.getElementById('address-group').style.display = fulfillmentMethod === 'delivery' ? 'flex' : 'none';
       document.getElementById('branch-group').style.display = fulfillmentMethod === 'pickup' ? 'flex' : 'none';
-      document.getElementById('cart-shipping-label').textContent =
-        fulfillmentMethod === 'delivery' ? 'توصيل مؤمّن ومجاني' : 'استلام جاهز من المعرض';
     }
 
     function syncPayMethodUI() {
@@ -4589,7 +4463,7 @@
         name: selectedPart.name,
         sku: meta.sku,
         price: meta.price,
-        carName: document.getElementById('car-badge-text').textContent
+        carName: getActiveCarName()
       });
     });
 
@@ -4598,8 +4472,6 @@
     document.getElementById('btn-close-cart').addEventListener('click', closeCart);
 
     document.getElementById('active-order-banner').addEventListener('click', () => openCart('orders'));
-    document.getElementById('btn-home-order-car').addEventListener('click', () => orderWholeCar(selectedHomeCarId, true));
-    document.getElementById('btn-home-inspect-3d').addEventListener('click', () => openCarViewer(selectedHomeCarId));
     document.getElementById('btn-viewer-order-car').addEventListener('click', () => orderWholeCar(activeCarId, true, selectedPaintName));
 
     document.querySelectorAll('.cart-tab-btn').forEach((btn) => {
@@ -4731,7 +4603,7 @@
     document.getElementById('preset-xray').addEventListener('click', () => setBodyOpacity(18));
     document.getElementById('preset-normal').addEventListener('click', resetView);
 
-    btnUploadHome.addEventListener('click', () => fileInput.click());
+    if (btnUploadHome) btnUploadHome.addEventListener('click', () => fileInput.click());
     btnUploadSheet.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', (e) => {
       if (e.target.files?.[0]) loadCustomGLB(e.target.files[0]);
