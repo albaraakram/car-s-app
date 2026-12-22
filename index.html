@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0c" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0c'/%3E%3Cpath d='M12 40h40v-9l-6-10a5 5 0 0 0-4.3-2.5H22.3A5 5 0 0 0 18 21l-6 10v9z' fill='none' stroke='%23dc2626' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='41' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='43' cy='41' r='4.5' fill='%23ffffff'/%3E%3C/svg%3E" />
   <title>CarView 3D — معرض السيارات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -266,20 +270,26 @@
 
     .car-menu-card {
       background: var(--card-bg);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 15px;
-      margin-bottom: 12px;
+      padding: 13px;
+      margin-bottom: 11px;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .car-menu-card:hover {
-      border-color: var(--accent);
+      border-color: var(--accent-border);
       background: var(--surface);
+    }
+
+    .car-menu-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
     }
 
     .car-menu-card:active {
@@ -289,15 +299,16 @@
     .car-card-top {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 11px;
     }
 
-    .car-thumb {
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .car-photo-wrap {
+      width: 108px;
+      height: 66px;
+      border-radius: 13px;
+      background: #121216;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -306,56 +317,127 @@
       color: var(--text);
     }
 
-    .car-thumb svg {
+    .car-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s var(--spring-smooth);
+    }
+
+    .car-menu-card:hover .car-photo,
+    .car-menu-card.selected .car-photo {
+      transform: scale(1.06);
+    }
+
+    .car-photo-fallback {
       width: 30px;
       height: 30px;
+      color: #e4e4e7;
     }
 
     .car-color-dot {
       position: absolute;
-      bottom: -4px;
-      left: -4px;
-      width: 16px;
-      height: 16px;
+      bottom: 5px;
+      left: 5px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      border: 2.5px solid var(--card-bg);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
     }
 
     .car-card-info {
       flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .car-card-title {
-      font-size: 15.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 3px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      direction: ltr;
+      text-align: right;
     }
 
     .car-card-spec {
-      font-size: 12.5px;
+      font-size: 11px;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .car-card-meta-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .car-card-eta {
+      font-size: 10px;
+      font-weight: 600;
+      color: #22c55e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body[data-theme="bw"] .car-card-eta {
+      color: #16a34a;
+    }
+
+    .car-price-inline {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .car-price-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .car-price-cur {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-text);
     }
 
     .car-card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 10px;
+      gap: 8px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
     }
 
     .car-tags {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .car-badge-pill {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 99px;
       background: var(--accent-soft);
       color: var(--accent-text);
@@ -363,34 +445,227 @@
     }
 
     .car-badge-subtle {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 99px;
       background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
     }
 
-    .enter-3d-label {
-      display: inline-flex;
+    .car-card-actions {
+      display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
+      gap: 6px;
     }
 
-    .enter-3d-label svg {
-      width: 16px;
-      height: 16px;
+    .car-action-inspect {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.16s var(--spring-snappy), border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .car-action-inspect:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .car-action-inspect svg {
+      width: 13px;
+      height: 13px;
       color: var(--accent-bright);
     }
 
-    .home-footer-upload {
-      padding: 12px 20px 8px;
+    .car-action-order {
+      border: none;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+      transition: transform 0.16s var(--spring-snappy), filter 0.15s ease;
+    }
+
+    body[data-theme="bw"] .car-action-order {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .car-action-order:active,
+    .car-action-inspect:active {
+      transform: scale(0.94);
+    }
+
+    .active-order-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 20px 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      cursor: pointer;
+      transition: transform 0.18s var(--spring-snappy), background 0.15s ease;
+    }
+
+    .active-order-banner.visible {
+      display: flex;
+    }
+
+    .active-order-banner:hover {
+      background: var(--accent-soft);
+    }
+
+    .active-order-banner:active {
+      transform: scale(0.98);
+    }
+
+    .active-order-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .active-order-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .active-order-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .home-sticky-dock {
+      padding: 11px 20px 9px;
       border-top: 1px solid var(--border);
       background: var(--nav-bg);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .home-sticky-dock .uber-btn-primary {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      height: 48px;
+      font-size: 12.5px;
+      padding: 0 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-sticky-dock .home-dock-3d {
+      width: auto;
+      flex: 0 0 auto;
+      height: 48px;
+      padding: 0 15px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .viewer-car-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 8px 10px;
+      margin-bottom: 11px;
+    }
+
+    .viewer-car-cta-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .viewer-cta-thumb {
+      width: 52px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #121216;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .viewer-cta-info {
+      min-width: 0;
+    }
+
+    .viewer-cta-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .viewer-cta-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .viewer-cta-btn {
+      border: none;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+      transition: transform 0.15s var(--spring-snappy), filter 0.15s ease;
+    }
+
+    body[data-theme="bw"] .viewer-cta-btn {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .viewer-cta-btn:active {
+      transform: scale(0.95);
     }
 
     /* =========================================
@@ -1389,28 +1664,343 @@
       text-align: center;
     }
 
-    .pay-methods {
+    .cart-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      flex: 1;
+      margin-left: 12px;
+    }
+
+    .cart-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .cart-tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .cart-tab-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      color: inherit;
+    }
+
+    body[data-theme="bw"] .cart-tab-btn:not(.active) .cart-tab-count {
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .cart-item-thumb {
+      width: 66px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #121216;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .cart-item-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 4px;
+    }
+
+    .checkout-details-box {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      margin-bottom: 8px;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .checkout-details-box.visible {
+      display: flex;
+    }
+
+    .checkout-box-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .fulfillment-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .fulfillment-opt {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .fulfillment-opt.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .uber-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .uber-input-group label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .uber-input {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .uber-input:focus {
+      border-color: var(--accent);
+    }
+
+    .uber-input.input-error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    }
+
+    .uber-input option {
+      background: var(--sheet-bg);
+      color: var(--text);
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 0;
     }
 
     .pay-option {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--text);
       cursor: pointer;
       text-align: center;
+      line-height: 1.3;
+      transition: all 0.15s ease;
     }
 
     .pay-option.active {
       border-color: var(--accent);
       background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .order-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-id {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .order-date {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .order-status-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      white-space: nowrap;
+    }
+
+    .order-items-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .order-item-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      color: var(--desc-text);
+    }
+
+    .order-item-row img {
+      width: 44px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .order-meta-info {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      background: var(--surface);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .order-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding-top: 4px;
+    }
+
+    .order-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .order-step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+
+    .order-step.done {
+      color: var(--text);
+    }
+
+    .order-step.done .order-step-dot {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    .order-step.current {
+      color: var(--accent-text);
+    }
+
+    .order-step.current .order-step-dot {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: #ffffff;
+    }
+
+    .order-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      margin-top: 8px;
     }
 
     .cart-footer {
@@ -1733,11 +2323,18 @@
       <header class="home-header">
         <div class="home-brand">
           <h1>اختر سيارتك</h1>
-          <p>استعرض السيارة ثلاثية الأبعاد وقطعها الداخلية</p>
+          <p>اطلب سيارتك بالكامل أو افحصها ثلاثية الأبعاد</p>
         </div>
         <div class="home-header-actions">
+          <button class="circle-btn" id="btn-upload-home" title="رفع مجسم سيارة خاص (.GLB)">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </button>
           <div class="cart-btn-wrap">
-            <button class="circle-btn" id="btn-cart-home" title="سلة قطع الغيار">
+            <button class="circle-btn" id="btn-cart-home" title="سلة المشتريات والطلبات">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="9" cy="21" r="1"/>
                 <circle cx="20" cy="21" r="1"/>
@@ -1774,16 +2371,30 @@
         </div>
       </div>
 
+      <div class="active-order-banner" id="active-order-banner">
+        <div class="active-order-left">
+          <span class="live-dot"></span>
+          <span class="active-order-text" id="active-order-text">طلب نشط • قيد التجهيز</span>
+        </div>
+        <span class="active-order-link">
+          <span>التفاصيل</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </span>
+      </div>
+
       <div class="home-cars-scroll" id="home-cars-list"></div>
 
-      <div class="home-footer-upload">
-        <button class="uber-btn-secondary" id="btn-upload-home">
+      <div class="home-sticky-dock">
+        <button class="uber-btn-primary" id="btn-home-order-car">اطلب السيارة المختارة</button>
+        <button class="uber-btn-secondary home-dock-3d" id="btn-home-inspect-3d" title="فحص السيارة ثلاثية الأبعاد">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="17 8 12 3 7 8"/>
-            <line x1="12" y1="3" x2="12" y2="15"/>
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
           </svg>
-          <span>أو ارفع مجسم سيارة خاص (.GLB)</span>
+          <span>3D</span>
         </button>
       </div>
       <div class="home-indicator"><span></span></div>
@@ -1865,6 +2476,17 @@
         <div class="sheet-content">
           <div class="tab-panel active" id="tab-parts">
             <div id="parts-list-view">
+              <div class="viewer-car-cta" id="viewer-car-cta">
+                <div class="viewer-car-cta-left">
+                  <img class="viewer-cta-thumb" id="viewer-cta-img" src="images/cars/hyper-concept-red.jpg" alt="السيارة" />
+                  <div class="viewer-cta-info">
+                    <div class="viewer-cta-name" id="viewer-cta-name">HyperConcept GT-X</div>
+                    <div class="viewer-cta-sub" id="viewer-cta-sub">أحمر كرزي • 1,450,000 ر.س</div>
+                  </div>
+                </div>
+                <button class="viewer-cta-btn" id="btn-viewer-order-car" type="button">اطلب السيارة</button>
+              </div>
+
               <div class="uber-search">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="8"/>
@@ -2088,8 +2710,17 @@
          ===================================== -->
     <div class="cart-screen" id="cart-screen">
       <div class="cart-header">
-        <h2>سلة قطع الغيار</h2>
-        <button class="circle-btn" id="btn-close-cart" title="إغلاق السلة">
+        <div class="cart-tabs">
+          <button class="cart-tab-btn active" id="cart-tab-btn-cart" data-cart-tab="cart" type="button">
+            <span>السلة</span>
+            <span class="cart-tab-count" id="cart-tab-count">0</span>
+          </button>
+          <button class="cart-tab-btn" id="cart-tab-btn-orders" data-cart-tab="orders" type="button">
+            <span>طلباتي</span>
+            <span class="cart-tab-count" id="orders-tab-count">0</span>
+          </button>
+        </div>
+        <button class="circle-btn" id="btn-close-cart" title="إغلاق">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"/>
             <line x1="6" y1="6" x2="18" y2="18"/>
@@ -2098,33 +2729,76 @@
       </div>
 
       <div class="cart-body" id="cart-body">
-        <div id="cart-items-container"></div>
-        <div class="order-success" id="order-success">
-          <div class="success-circle">
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
+        <div id="cart-panel-cart">
+          <div id="cart-items-container"></div>
+
+          <div class="checkout-details-box" id="checkout-details-box">
+            <div class="checkout-box-title">بيانات الاستلام والتوصيل</div>
+            <div class="fulfillment-toggle" id="fulfillment-toggle">
+              <button class="fulfillment-opt active" data-fulfill="delivery" type="button">توصيل لباب المنزل</button>
+              <button class="fulfillment-opt" data-fulfill="pickup" type="button">استلام من المعرض</button>
+            </div>
+
+            <div class="uber-input-group">
+              <label for="cust-name">الاسم الكامل</label>
+              <input class="uber-input" id="cust-name" type="text" placeholder="أدخل اسمك الكامل" autocomplete="name" />
+            </div>
+
+            <div class="uber-input-group">
+              <label for="cust-phone">رقم الجوال</label>
+              <input class="uber-input" id="cust-phone" type="tel" dir="ltr" style="text-align:right;" placeholder="05X XXX XXXX" autocomplete="tel" />
+            </div>
+
+            <div class="uber-input-group" id="address-group">
+              <label for="cust-address">المدينة والعنوان</label>
+              <input class="uber-input" id="cust-address" type="text" placeholder="مثال: الرياض — حي الملقا" autocomplete="street-address" />
+            </div>
+
+            <div class="uber-input-group" id="branch-group" style="display:none;">
+              <label for="cust-branch">فرع المعرض</label>
+              <select class="uber-input" id="cust-branch">
+                <option value="معرض الرياض — طريق الملك فهد">معرض الرياض — طريق الملك فهد</option>
+                <option value="معرض جدة — طريق الملك عبدالعزيز">معرض جدة — طريق الملك عبدالعزيز</option>
+                <option value="معرض الخبر — الكورنيش">معرض الخبر — الكورنيش</option>
+              </select>
+            </div>
+
+            <div class="checkout-box-title" style="margin-top:2px;">طريقة الدفع</div>
+            <div class="pay-methods" id="pay-methods">
+              <button class="pay-option active" data-pay="card" type="button">مدى / Apple Pay</button>
+              <button class="pay-option" data-pay="bank" type="button">تحويل بنكي معتمد</button>
+              <button class="pay-option" data-pay="cod" type="button">الدفع عند الاستلام</button>
+            </div>
           </div>
-          <h3 style="font-size:18px;font-weight:700;">تم تأكيد طلبك بنجاح</h3>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6;" id="order-success-msg">رقم الطلب #CV-4092 • التوصيل المتوقع خلال 24 ساعة.</p>
-          <button class="uber-btn-primary" id="btn-order-done" style="margin-top:8px;">متابعة استكشاف السيارات</button>
+
+          <div class="order-success" id="order-success">
+            <div class="success-circle">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h3 style="font-size:18px;font-weight:700;">تم تأكيد طلبك بنجاح</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.6;" id="order-success-msg">رقم الطلب #CV-4092</p>
+            <div class="success-actions">
+              <button class="uber-btn-primary" id="btn-view-my-orders" type="button">متابعة حالة الطلب</button>
+              <button class="uber-btn-secondary" id="btn-order-done" type="button">العودة للمعرض</button>
+            </div>
+          </div>
         </div>
+
+        <div id="orders-history-container" style="display:none;"></div>
       </div>
 
       <div class="cart-footer" id="cart-footer">
-        <div class="pay-methods" id="pay-methods">
-          <button class="pay-option active" data-pay="card">مدى / Apple Pay</button>
-          <button class="pay-option" data-pay="cod">الدفع عند الاستلام</button>
-        </div>
         <div class="summary-row">
-          <span>الشحن السريع لقطع الغيار</span>
+          <span id="cart-shipping-label">توصيل مؤمّن ومجاني</span>
           <span style="color:#22c55e;font-weight:700;">مجاني</span>
         </div>
         <div class="summary-row total">
-          <span>الإجمالي</span>
+          <span>الإجمالي (شامل الضريبة)</span>
           <span id="cart-total-price">0 ر.س</span>
         </div>
-        <button class="uber-btn-primary" id="btn-checkout">إتمام الشراء الآن</button>
+        <button class="uber-btn-primary" id="btn-checkout" type="button">تأكيد الطلب الآن</button>
       </div>
       <div class="home-indicator"><span></span></div>
     </div>
@@ -2253,8 +2927,13 @@
       interior: { price: 11200, sku: 'INT-SPT-01', subParts: [] }
     };
 
+    const STORAGE_KEY = 'carview_3d_app_v1';
     const cartItems = [];
+    const savedOrders = [];
     let selectedPayMethod = 'card';
+    let fulfillmentMethod = 'delivery';
+    let activeCartTab = 'cart';
+    let selectedPaintName = 'أحمر كرزي';
     let toastTimer = null;
 
     const CAR_FLEET = [
@@ -2262,9 +2941,15 @@
         id: 'hyper-concept-red',
         modelKey: 'concept',
         name: 'HyperConcept GT-X (Ultra HD)',
+        shortName: 'HyperConcept GT-X',
         category: 'رياضية',
         year: '2026',
-        spec: 'نموذج فائق الدقة • V12 هجين 950 حصان',
+        price: 1450000,
+        sku: 'CAR-GTX-26',
+        eta: 'تسليم خلال 48 ساعة • ضمان 5 سنوات',
+        paintName: 'أحمر كرزي',
+        image: 'images/cars/hyper-concept-red.jpg',
+        spec: 'V12 هجين • 950 حصان • دقة Ultra HD',
         engineTitle: 'محرك V12 هجين فائق الأداء',
         engineShort: '950 حصان • دقة استوديو Ultra HD',
         color: '#b91c1c',
@@ -2278,9 +2963,15 @@
         id: 'hyper-concept-stealth',
         modelKey: 'concept',
         name: 'HyperConcept Stealth Black',
+        shortName: 'Stealth Black',
         category: 'حلبة',
         year: '2026',
-        spec: 'نموذج فائق الدقة • أسود كربوني 1020 حصان',
+        price: 1680000,
+        sku: 'CAR-STL-26',
+        eta: 'تسليم فوري • إصدار الحلبات',
+        paintName: 'أسود كربوني',
+        image: 'images/cars/hyper-concept-stealth.jpg',
+        spec: 'أسود كربوني • 1020 حصان • حلبات',
         engineTitle: 'محرك V12 توين تيربو كربوني',
         engineShort: '1020 حصان • نسخة الحلبات',
         color: '#141418',
@@ -2294,8 +2985,14 @@
         id: 'ferrari-458',
         modelKey: 'ferrari',
         name: 'Ferrari 458 Italia',
+        shortName: 'Ferrari 458 Italia',
         category: 'رياضية',
         year: '2024',
+        price: 1120000,
+        sku: 'CAR-458-24',
+        eta: 'جاهزة للتسليم • فحص وكالة معتمد',
+        paintName: 'أحمر إيطالي',
+        image: 'images/cars/ferrari-458.jpg',
         spec: 'V8 سعة 4.5 لتر • 570 حصان',
         engineTitle: 'محرك V8 سعة 4.5 لتر',
         engineShort: '570 حصان • تنفس طبيعي',
@@ -2310,9 +3007,15 @@
         id: 'hyper-concept-pearl',
         modelKey: 'concept',
         name: 'HyperConcept Pearl Edition',
+        shortName: 'Pearl Edition',
         category: 'فاخرة',
         year: '2026',
-        spec: 'نموذج فائق الدقة • أبيض لؤلؤي 880 حصان',
+        price: 1390000,
+        sku: 'CAR-PRL-26',
+        eta: 'تسليم خلال 48 ساعة • ضمان 5 سنوات',
+        paintName: 'أبيض لؤلؤي',
+        image: 'images/cars/hyper-concept-pearl.jpg',
+        spec: 'أبيض لؤلؤي • 880 حصان • هجينة',
         engineTitle: 'منظومة V8 هجينة فاخرة',
         engineShort: '880 حصان • مقصورة فائقة الدقة',
         color: '#eceef2',
@@ -2326,8 +3029,14 @@
         id: 'pista-black',
         modelKey: 'ferrari',
         name: '488 Pista Black Edition',
+        shortName: '488 Pista Black',
         category: 'هجينة',
         year: '2025',
+        price: 1540000,
+        sku: 'CAR-PST-25',
+        eta: 'تسليم فوري • نسخة حلبات خاصة',
+        paintName: 'أسود لامع',
+        image: 'images/cars/pista-black.jpg',
         spec: 'V8 توين تيربو • 710 حصان',
         engineTitle: 'محرك V8 توين تيربو 3.9L',
         engineShort: '710 حصان • شحن مزدوج',
@@ -2341,8 +3050,60 @@
     ];
 
     let activeCarId = CAR_FLEET[0].id;
+    let selectedHomeCarId = CAR_FLEET[0].id;
     let activeTheme = 'red-black';
     let activeFilter = 'all';
+
+    function saveAppState() {
+      try {
+        const payload = {
+          activeTheme,
+          cartItems,
+          savedOrders,
+          selectedPayMethod,
+          customerDraft: {
+            name: document.getElementById('cust-name')?.value || '',
+            phone: document.getElementById('cust-phone')?.value || '',
+            address: document.getElementById('cust-address')?.value || '',
+            branch: document.getElementById('cust-branch')?.value || 'معرض الرياض — طريق الملك فهد',
+            fulfillmentMethod
+          }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Ignore storage errors (private mode / quota)
+      }
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.activeTheme === 'bw' || data.activeTheme === 'red-black') {
+          activeTheme = data.activeTheme;
+        }
+        if (Array.isArray(data.cartItems)) {
+          cartItems.splice(0, cartItems.length, ...data.cartItems);
+        }
+        if (Array.isArray(data.savedOrders)) {
+          savedOrders.splice(0, savedOrders.length, ...data.savedOrders);
+        }
+        if (['card', 'bank', 'cod'].includes(data.selectedPayMethod)) {
+          selectedPayMethod = data.selectedPayMethod;
+        }
+        if (data.customerDraft) {
+          const { name, phone, address, branch, fulfillmentMethod: fm } = data.customerDraft;
+          if (name) document.getElementById('cust-name').value = name;
+          if (phone) document.getElementById('cust-phone').value = phone;
+          if (address) document.getElementById('cust-address').value = address;
+          if (branch) document.getElementById('cust-branch').value = branch;
+          if (fm === 'pickup' || fm === 'delivery') fulfillmentMethod = fm;
+        }
+      } catch (err) {
+        // Ignore malformed storage
+      }
+    }
 
     function updateClock() {
       const now = new Date();
@@ -2465,9 +3226,11 @@
     new ResizeObserver(syncCanvasSize).observe(container);
     window.addEventListener('resize', syncCanvasSize);
 
-    function applyTheme(theme) {
+    function applyTheme(theme, persist = true) {
       activeTheme = theme;
       document.body.dataset.theme = theme;
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'bw' ? '#ffffff' : '#0a0a0c');
 
       document.querySelectorAll('.theme-option').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.themeChoice === theme);
@@ -2492,6 +3255,7 @@
         renderer.toneMappingExposure = 1.15;
       }
       scene.add(grid);
+      if (persist) saveAppState();
     }
 
     function openHomeMenu() {
@@ -2545,6 +3309,9 @@
         dot.classList.toggle('active', dot.dataset.color.toLowerCase() === car.color.toLowerCase());
       });
 
+      selectedPaintName = car.paintName || 'اللون الأساسي';
+      updateViewerCarCta();
+
       const eng = registeredParts.find((p) => p.id === 'engine');
       if (eng) {
         eng.name = car.engineTitle;
@@ -2556,6 +3323,58 @@
 
       targetGoal = new THREE.Vector3(0, 0.55, 0);
       cameraGoal = new THREE.Vector3(...car.camPos);
+    }
+
+    function updateViewerCarCta() {
+      const car = CAR_FLEET.find((c) => c.id === activeCarId) || CAR_FLEET[0];
+      const img = document.getElementById('viewer-cta-img');
+      const nameEl = document.getElementById('viewer-cta-name');
+      const subEl = document.getElementById('viewer-cta-sub');
+      if (!car || !img || !nameEl || !subEl) return;
+      img.src = car.image;
+      img.alt = car.name;
+      nameEl.textContent = car.shortName || car.name;
+      subEl.textContent = `${selectedPaintName} • ${car.price.toLocaleString('en-US')} ر.س`;
+    }
+
+    function updateHomeOrderDock() {
+      const car = CAR_FLEET.find((c) => c.id === selectedHomeCarId) || CAR_FLEET[0];
+      const btn = document.getElementById('btn-home-order-car');
+      if (!car || !btn) return;
+      btn.textContent = `اطلب ${car.shortName} • ${car.price.toLocaleString('en-US')} ر.س`;
+    }
+
+    function renderActiveOrderBanner() {
+      const banner = document.getElementById('active-order-banner');
+      const textEl = document.getElementById('active-order-text');
+      if (!banner || !textEl) return;
+      if (savedOrders.length === 0) {
+        banner.classList.remove('visible');
+        return;
+      }
+      const latest = savedOrders[0];
+      textEl.textContent = `طلب نشط #${latest.id} • ${latest.status}`;
+      banner.classList.add('visible');
+    }
+
+    function orderWholeCar(carId, openCheckoutNow = true, customPaintName = null) {
+      const car = CAR_FLEET.find((c) => c.id === carId) || CAR_FLEET[0];
+      if (!car) return;
+      const paintLabel = customPaintName || car.paintName || 'اللون الأساسي';
+      const paintSlug = paintLabel.replace(/\s+/g, '-');
+      addToCart({
+        id: `${car.id}_full_${paintSlug}`,
+        itemType: 'car',
+        image: car.image,
+        name: car.name,
+        sku: car.sku,
+        price: car.price,
+        carName: `سيارة كاملة • ${paintLabel} • ${car.eta}`
+      }, openCheckoutNow);
+      if (openCheckoutNow) {
+        switchCartTab('cart');
+        openCart();
+      }
     }
 
     function renderHomeCars() {
@@ -2570,22 +3389,44 @@
         return matchesCat && matchesQuery;
       });
 
+      if (filtered.length > 0 && !filtered.some((c) => c.id === selectedHomeCarId)) {
+        selectedHomeCarId = filtered[0].id;
+      }
+
       homeCarsList.innerHTML = '';
 
+      if (filtered.length === 0) {
+        homeCarsList.innerHTML = `
+          <div class="cart-empty" style="padding:36px 16px;">
+            <div style="font-size:14px;font-weight:700;color:var(--text);">لا توجد سيارات مطابقة للبحث</div>
+            <div style="font-size:12px;">جرّب البحث باسم آخر أو اختر تصنيف "الكل"</div>
+          </div>
+        `;
+        return;
+      }
+
       filtered.forEach((car, idx) => {
+        const isSelected = car.id === selectedHomeCarId;
         const card = document.createElement('div');
-        card.className = 'car-menu-card';
+        card.className = 'car-menu-card' + (isSelected ? ' selected' : '');
         card.style.setProperty('--i', idx);
         card.dataset.carId = car.id;
         card.innerHTML = `
           <div class="car-card-top">
-            <div class="car-thumb">
-              ${ICONS.car}
+            <div class="car-photo-wrap">
+              <img class="car-photo" src="${car.image}" alt="${car.name}" loading="lazy" />
               <span class="car-color-dot" style="background:${car.color}"></span>
             </div>
             <div class="car-card-info">
               <div class="car-card-title">${car.name}</div>
               <div class="car-card-spec">${car.spec}</div>
+              <div class="car-card-meta-row">
+                <span class="car-price-inline">
+                  <span class="car-price-num">${car.price.toLocaleString('en-US')}</span>
+                  <span class="car-price-cur">ر.س</span>
+                </span>
+                <span class="car-card-eta">${car.eta.split('•')[0].trim()}</span>
+              </div>
             </div>
           </div>
           <div class="car-card-footer">
@@ -2593,15 +3434,51 @@
               <span class="car-badge-pill">${car.category}</span>
               <span class="car-badge-subtle">${car.year}</span>
             </div>
-            <span class="enter-3d-label">
-              <span>معاينة 3D</span>
-              ${ICONS.arrowLeft}
-            </span>
+            <div class="car-card-actions">
+              <button class="car-action-inspect" data-action="inspect" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                </svg>
+                <span>فحص 3D</span>
+              </button>
+              <button class="car-action-order" data-action="order" type="button">اطلب السيارة</button>
+            </div>
           </div>
         `;
-        card.addEventListener('click', () => openCarViewer(car.id));
+
+        const imgEl = card.querySelector('.car-photo');
+        imgEl.addEventListener('error', () => {
+          imgEl.replaceWith(Object.assign(document.createElement('div'), {
+            className: 'car-photo-fallback',
+            innerHTML: ICONS.car
+          }));
+        });
+
+        card.addEventListener('click', () => {
+          selectedHomeCarId = car.id;
+          homeCarsList.querySelectorAll('.car-menu-card').forEach((el) => {
+            el.classList.toggle('selected', el.dataset.carId === car.id);
+          });
+          updateHomeOrderDock();
+        });
+
+        card.querySelector('[data-action="inspect"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedHomeCarId = car.id;
+          openCarViewer(car.id);
+        });
+
+        card.querySelector('[data-action="order"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedHomeCarId = car.id;
+          orderWholeCar(car.id, true);
+        });
+
         homeCarsList.appendChild(card);
       });
+
+      updateHomeOrderDock();
+      renderActiveOrderBanner();
     }
 
     function applyRealisticMetalFinish(root, isGearbox = false) {
@@ -2943,7 +3820,8 @@
         },
         (xhr) => {
           if (xhr.total) {
-            loaderSub.textContent = `جاري التحميل... ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+            const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+            loaderSub.textContent = `جاري التحميل... ${pct}%`;
           }
         },
         (err) => {
@@ -3238,7 +4116,8 @@
           },
           (xhr) => {
             if (xhr.total) {
-              loaderSub.textContent = `جاري التحميل... ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+              const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+              loaderSub.textContent = `جاري التحميل... ${pct}%`;
             }
           },
           () => tryLoadUrl(index + 1)
@@ -3378,22 +4257,141 @@
         void el.offsetWidth;
         if (totalQty > 0) el.classList.add('pop');
       });
+      const cartTabCount = document.getElementById('cart-tab-count');
+      if (cartTabCount) cartTabCount.textContent = totalQty;
+      const ordersTabCount = document.getElementById('orders-tab-count');
+      if (ordersTabCount) ordersTabCount.textContent = savedOrders.length;
     }
 
-    function addToCart(item) {
+    function addToCart(item, silent = false) {
       const existing = cartItems.find((i) => i.id === item.id);
       if (existing) {
         existing.qty += 1;
       } else {
         cartItems.push({ ...item, qty: 1 });
       }
+      saveAppState();
       updateCartBadges();
       renderCart();
-      showToast(`تمت إضافة "${item.name}" للسلة`);
+      if (!silent) showToast(`تمت إضافة "${item.name}" للسلة`);
+    }
+
+    function syncFulfillmentUI() {
+      document.querySelectorAll('.fulfillment-opt').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.fulfill === fulfillmentMethod);
+      });
+      document.getElementById('address-group').style.display = fulfillmentMethod === 'delivery' ? 'flex' : 'none';
+      document.getElementById('branch-group').style.display = fulfillmentMethod === 'pickup' ? 'flex' : 'none';
+      document.getElementById('cart-shipping-label').textContent =
+        fulfillmentMethod === 'delivery' ? 'توصيل مؤمّن ومجاني' : 'استلام جاهز من المعرض';
+    }
+
+    function syncPayMethodUI() {
+      document.querySelectorAll('.pay-option').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.pay === selectedPayMethod);
+      });
+    }
+
+    function switchCartTab(tab) {
+      activeCartTab = tab;
+      document.querySelectorAll('.cart-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cartTab === tab);
+      });
+      const cartPanel = document.getElementById('cart-panel-cart');
+      const ordersPanel = document.getElementById('orders-history-container');
+      const footerEl = document.getElementById('cart-footer');
+      const successVisible = document.getElementById('order-success').classList.contains('visible');
+
+      if (tab === 'orders') {
+        cartPanel.style.display = 'none';
+        ordersPanel.style.display = 'block';
+        footerEl.style.display = 'none';
+        renderOrdersHistory();
+      } else {
+        cartPanel.style.display = 'block';
+        ordersPanel.style.display = 'none';
+        footerEl.style.display = cartItems.length > 0 && !successVisible ? 'block' : 'none';
+      }
+    }
+
+    function renderOrdersHistory() {
+      const containerEl = document.getElementById('orders-history-container');
+      if (savedOrders.length === 0) {
+        containerEl.innerHTML = `
+          <div class="cart-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+              <rect x="9" y="3" width="6" height="4" rx="1"/>
+              <line x1="9" y1="12" x2="15" y2="12"/>
+              <line x1="9" y1="16" x2="13" y2="16"/>
+            </svg>
+            <div style="font-size:15px;font-weight:700;color:var(--text);">لا توجد طلبات مسجلة بعد</div>
+            <div style="font-size:12.5px;">اطلب سيارتك أو قطع الغيار من المعرض وستظهر حالتها هنا</div>
+          </div>
+        `;
+        return;
+      }
+
+      containerEl.innerHTML = '';
+      savedOrders.forEach((order) => {
+        const card = document.createElement('div');
+        card.className = 'order-card';
+        const itemsHtml = order.items.map((it) => `
+          <div class="order-item-row">
+            ${it.image ? `<img src="${it.image}" alt="${it.name}" />` : ''}
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.name}</div>
+              <div style="font-size:10.5px;color:var(--muted);">الكمية: ${it.qty} • ${(it.price * it.qty).toLocaleString('en-US')} ر.س</div>
+            </div>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="order-card-top">
+            <div>
+              <div class="order-id">طلب رقم #${order.id}</div>
+              <div class="order-date">${order.date}</div>
+            </div>
+            <span class="order-status-pill">${order.status}</span>
+          </div>
+          <div class="order-items-mini">${itemsHtml}</div>
+          <div class="order-steps">
+            <div class="order-step done">
+              <div class="order-step-dot">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span>تأكيد الطلب</span>
+            </div>
+            <div class="order-step current">
+              <div class="order-step-dot">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg>
+              </div>
+              <span>الفحص والتجهيز</span>
+            </div>
+            <div class="order-step">
+              <div class="order-step-dot">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/></svg>
+              </div>
+              <span>التسليم</span>
+            </div>
+          </div>
+          <div class="order-meta-info">
+            <div><strong>المستلم:</strong> ${order.customerName} (${order.customerPhone})</div>
+            <div><strong>${order.fulfillmentLabel}:</strong> ${order.destination}</div>
+            <div><strong>الدفع:</strong> ${order.payLabel}</div>
+          </div>
+          <div class="order-card-footer">
+            <span>الإجمالي</span>
+            <span style="color:var(--accent-text);">${order.total.toLocaleString('en-US')} ر.س</span>
+          </div>
+        `;
+        containerEl.appendChild(card);
+      });
     }
 
     function renderCart() {
       const containerEl = document.getElementById('cart-items-container');
+      const detailsBox = document.getElementById('checkout-details-box');
       const footerEl = document.getElementById('cart-footer');
       const successEl = document.getElementById('order-success');
       successEl.classList.remove('visible');
@@ -3406,27 +4404,36 @@
               <circle cx="20" cy="21" r="1"/>
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
             </svg>
-            <div style="font-size:15px;font-weight:700;color:var(--text);">سلة قطع الغيار فارغة</div>
-            <div style="font-size:12.5px;">اختر أي قطعة أو مكون فرعي من السيارة لإضافته هنا</div>
+            <div style="font-size:15px;font-weight:700;color:var(--text);">سلة المشتريات فارغة</div>
+            <div style="font-size:12.5px;">اطلب سيارة كاملة أو أي قطعة غيار لإتمام الطلب هنا</div>
           </div>
         `;
+        detailsBox.classList.remove('visible');
         footerEl.style.display = 'none';
         return;
       }
 
-      footerEl.style.display = 'block';
+      detailsBox.classList.add('visible');
+      syncFulfillmentUI();
+      syncPayMethodUI();
+      footerEl.style.display = activeCartTab === 'cart' ? 'block' : 'none';
       containerEl.innerHTML = '';
       let total = 0;
 
       cartItems.forEach((item, index) => {
         total += item.price * item.qty;
+        const isCar = item.itemType === 'car';
         const row = document.createElement('div');
         row.className = 'cart-item';
         row.innerHTML = `
           <div class="cart-item-top">
-            <div>
-              <div class="cart-item-title">${item.name}</div>
-              <div class="cart-item-sub">${item.carName} • ${item.sku}</div>
+            <div class="cart-item-head">
+              ${item.image ? `<img class="cart-item-thumb" src="${item.image}" alt="${item.name}" />` : ''}
+              <div style="min-width:0;flex:1;">
+                ${isCar ? '<span class="cart-type-badge">سيارة كاملة</span>' : ''}
+                <div class="cart-item-title">${item.name}</div>
+                <div class="cart-item-sub">${item.carName} • ${item.sku}</div>
+              </div>
             </div>
             <button class="qty-btn" data-remove="${index}" title="حذف">×</button>
           </div>
@@ -3447,6 +4454,7 @@
       containerEl.querySelectorAll('[data-inc]').forEach((b) => {
         b.addEventListener('click', () => {
           cartItems[Number(b.dataset.inc)].qty += 1;
+          saveAppState();
           updateCartBadges();
           renderCart();
         });
@@ -3456,6 +4464,7 @@
           const i = Number(b.dataset.dec);
           if (cartItems[i].qty > 1) cartItems[i].qty -= 1;
           else cartItems.splice(i, 1);
+          saveAppState();
           updateCartBadges();
           renderCart();
         });
@@ -3463,14 +4472,16 @@
       containerEl.querySelectorAll('[data-remove]').forEach((b) => {
         b.addEventListener('click', () => {
           cartItems.splice(Number(b.dataset.remove), 1);
+          saveAppState();
           updateCartBadges();
           renderCart();
         });
       });
     }
 
-    function openCart() {
+    function openCart(tab = activeCartTab) {
       renderCart();
+      switchCartTab(tab);
       document.getElementById('cart-screen').classList.add('open');
       document.getElementById('phone-frame').classList.add('cart-open');
     }
@@ -3582,31 +4593,126 @@
       });
     });
 
-    document.getElementById('btn-cart-home').addEventListener('click', openCart);
-    document.getElementById('btn-cart-viewer').addEventListener('click', openCart);
+    document.getElementById('btn-cart-home').addEventListener('click', () => openCart('cart'));
+    document.getElementById('btn-cart-viewer').addEventListener('click', () => openCart('cart'));
     document.getElementById('btn-close-cart').addEventListener('click', closeCart);
+
+    document.getElementById('active-order-banner').addEventListener('click', () => openCart('orders'));
+    document.getElementById('btn-home-order-car').addEventListener('click', () => orderWholeCar(selectedHomeCarId, true));
+    document.getElementById('btn-home-inspect-3d').addEventListener('click', () => openCarViewer(selectedHomeCarId));
+    document.getElementById('btn-viewer-order-car').addEventListener('click', () => orderWholeCar(activeCarId, true, selectedPaintName));
+
+    document.querySelectorAll('.cart-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchCartTab(btn.dataset.cartTab));
+    });
+
+    document.getElementById('fulfillment-toggle').addEventListener('click', (e) => {
+      const btn = e.target.closest('.fulfillment-opt');
+      if (!btn) return;
+      fulfillmentMethod = btn.dataset.fulfill;
+      syncFulfillmentUI();
+      saveAppState();
+    });
+
+    ['cust-name', 'cust-phone', 'cust-address', 'cust-branch'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        el.classList.remove('input-error');
+        saveAppState();
+      });
+      el.addEventListener('change', saveAppState);
+    });
 
     document.getElementById('pay-methods').addEventListener('click', (e) => {
       const btn = e.target.closest('.pay-option');
       if (!btn) return;
       selectedPayMethod = btn.dataset.pay;
-      document.querySelectorAll('.pay-option').forEach((b) => b.classList.toggle('active', b === btn));
+      syncPayMethodUI();
+      saveAppState();
     });
 
     document.getElementById('btn-checkout').addEventListener('click', () => {
       if (cartItems.length === 0) return;
+
+      const nameEl = document.getElementById('cust-name');
+      const phoneEl = document.getElementById('cust-phone');
+      const addrEl = document.getElementById('cust-address');
+      const branchEl = document.getElementById('cust-branch');
+
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const phoneDigits = phone.replace(/\D/g, '');
+      const address = addrEl.value.trim();
+
+      let firstInvalid = null;
+      nameEl.classList.remove('input-error');
+      phoneEl.classList.remove('input-error');
+      addrEl.classList.remove('input-error');
+
+      if (name.length < 2) {
+        nameEl.classList.add('input-error');
+        firstInvalid = firstInvalid || nameEl;
+      }
+      if (phoneDigits.length < 8) {
+        phoneEl.classList.add('input-error');
+        firstInvalid = firstInvalid || phoneEl;
+      }
+      if (fulfillmentMethod === 'delivery' && address.length < 3) {
+        addrEl.classList.add('input-error');
+        firstInvalid = firstInvalid || addrEl;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalid.focus();
+        showToast('يرجى استكمال الاسم ورقم الجوال والعنوان');
+        return;
+      }
+
       const orderNum = `CV-${Math.floor(1000 + Math.random() * 9000)}`;
       const total = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
-      const payLabel = selectedPayMethod === 'card' ? 'مدى / Apple Pay' : 'الدفع عند الاستلام';
-      document.getElementById('order-success-msg').textContent =
-        `رقم الطلب #${orderNum} • الإجمالي ${total.toLocaleString('en-US')} ر.س (${payLabel}) • التوصيل المتوقع خلال 24 ساعة.`;
+      const payMap = {
+        card: 'مدى / Apple Pay',
+        bank: 'تحويل بنكي معتمد',
+        cod: 'الدفع عند الاستلام'
+      };
+      const payLabel = payMap[selectedPayMethod] || 'مدى / Apple Pay';
+      const fulfillmentLabel = fulfillmentMethod === 'delivery' ? 'عنوان التوصيل' : 'فرع الاستلام';
+      const destination = fulfillmentMethod === 'delivery' ? address : branchEl.value;
+      const nowStr = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric' });
+
+      const newOrder = {
+        id: orderNum,
+        date: nowStr,
+        items: cartItems.map((it) => ({ ...it })),
+        total,
+        payLabel,
+        fulfillmentLabel,
+        destination,
+        customerName: name,
+        customerPhone: phone,
+        status: 'قيد التجهيز والفحص'
+      };
+
+      savedOrders.unshift(newOrder);
       cartItems.length = 0;
+      saveAppState();
       updateCartBadges();
+      renderActiveOrderBanner();
+
+      document.getElementById('order-success-msg').textContent =
+        `رقم الطلب #${orderNum} • الإجمالي ${total.toLocaleString('en-US')} ر.س (${payLabel}) • ${fulfillmentLabel}: ${destination}`;
       document.getElementById('cart-items-container').innerHTML = '';
+      document.getElementById('checkout-details-box').classList.remove('visible');
       document.getElementById('cart-footer').style.display = 'none';
       document.getElementById('order-success').classList.add('visible');
     });
 
+    document.getElementById('btn-view-my-orders').addEventListener('click', () => {
+      document.getElementById('order-success').classList.remove('visible');
+      switchCartTab('orders');
+    });
     document.getElementById('btn-order-done').addEventListener('click', closeCart);
     btnBackList.addEventListener('click', () => {
       showListView();
@@ -3638,6 +4744,8 @@
       btn.classList.add('active');
       const color = new THREE.Color(btn.dataset.color);
       bodyMaterials.forEach((m) => m.color && m.color.copy(color));
+      selectedPaintName = btn.title || 'لون مخصص';
+      updateViewerCarCta();
     });
 
     const raycaster = new THREE.Raycaster();
@@ -3688,8 +4796,14 @@
       renderer.render(scene, camera);
     }
 
+    loadAppState();
+    applyTheme(activeTheme, false);
+    updateCartBadges();
+    syncFulfillmentUI();
+    syncPayMethodUI();
     document.getElementById('phone-frame').classList.add('menu-open');
     renderHomeCars();
+    updateViewerCarCta();
     animate();
     loadModelByKey('concept', CAR_FLEET[0]);
   </script>
