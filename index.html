@@ -1481,7 +1481,228 @@
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* =========================================
+       NATIVE MOBILE MOTION & MICRO-INTERACTIONS
+       ========================================= */
+    :root {
+      --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-snappy: cubic-bezier(0.34, 1.4, 0.64, 1);
+      --spring-press: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes cardSpringIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes tabFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.42); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.72; }
+    }
+
+    @keyframes subtleShimmer {
+      0% { transform: translateX(120%) skewX(-20deg); }
+      100% { transform: translateX(-220%) skewX(-20deg); }
+    }
+
+    /* Parallax depth transitions between screens */
+    .home-screen {
+      transition: transform 0.42s var(--spring-smooth), opacity 0.32s ease, background 0.25s ease;
+      will-change: transform, opacity;
+    }
+
+    .home-screen.hidden {
+      transform: translateX(100%) scale(0.98);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .viewer-screen {
+      transition: transform 0.42s var(--spring-smooth), filter 0.3s ease;
+      will-change: transform;
+    }
+
+    .phone-frame.menu-open .viewer-screen {
+      transform: scale(0.95);
+    }
+
+    .phone-frame.cart-open .viewer-screen,
+    .phone-frame.cart-open .home-screen {
+      transform: scale(0.955);
+      filter: brightness(0.76);
+    }
+
+    .cart-screen {
+      transition: transform 0.38s var(--spring-smooth), opacity 0.24s ease;
+      will-change: transform;
+    }
+
+    /* Staggered list item reveals */
+    .car-menu-card,
+    .part-card,
+    .subpart-card {
+      animation: cardSpringIn 0.38s var(--spring-smooth) both;
+      animation-delay: calc(var(--i, 0) * 42ms);
+    }
+
+    .car-menu-card {
+      transition: transform 0.22s var(--spring-snappy), border-color 0.2s ease, background 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    .car-menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    .car-menu-card:active {
+      transform: scale(0.968);
+    }
+
+    .car-menu-card:hover .enter-3d-label svg {
+      transform: translateX(-4px);
+    }
+
+    .enter-3d-label svg {
+      transition: transform 0.22s var(--spring-snappy);
+    }
+
+    /* Active tab smooth entrance & nav bounce */
+    .tab-panel.active {
+      animation: tabFadeSlide 0.28s var(--spring-smooth) both;
+    }
+
+    .nav-item svg {
+      transition: transform 0.26s var(--spring-snappy);
+    }
+
+    .nav-item.active svg {
+      transform: translateY(-2px) scale(1.12);
+    }
+
+    .nav-item:active svg {
+      transform: scale(0.88);
+    }
+
+    /* Tactile spring press on controls & pills */
+    .circle-btn,
+    .floating-pill,
+    .mini-chip,
+    .filter-chip,
+    .preset-btn,
+    .theme-option,
+    .uber-btn-secondary {
+      transition: transform 0.2s var(--spring-snappy), background 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .circle-btn:active,
+    .floating-pill:active,
+    .mini-chip:active,
+    .filter-chip:active,
+    .preset-btn:active,
+    .uber-btn-secondary:active {
+      transform: scale(0.93);
+    }
+
+    .live-dot {
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    /* Primary CTA subtle sheen + tactile press */
+    .uber-btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s var(--spring-snappy), filter 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .uber-btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: translateX(120%) skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .uber-btn-primary:hover::after {
+      animation: subtleShimmer 0.75s var(--spring-smooth);
+    }
+
+    .uber-btn-primary:active {
+      transform: scale(0.965);
+    }
+
+    /* Bottom sheet dragging feel */
+    .bottom-sheet {
+      transition: height 0.36s var(--spring-smooth), background 0.25s ease;
+      will-change: height;
+    }
+
+    .bottom-sheet.dragging {
+      transition: none !important;
+    }
+
+    .sheet-handle-wrap {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .sheet-handle-wrap:active {
+      cursor: grabbing;
+    }
+
+    .sheet-handle {
+      transition: width 0.2s var(--spring-snappy), background 0.2s ease;
+    }
+
+    .sheet-handle-wrap:hover .sheet-handle,
+    .bottom-sheet.dragging .sheet-handle {
+      width: 56px;
+      background: var(--accent-bright);
+    }
+
+    /* Cart badge bounce */
+    .cart-badge.pop {
+      animation: cartPop 0.42s var(--spring-snappy);
+    }
+
+    .toast {
+      transform: translateX(-50%) translateY(-16px) scale(0.92);
+      transition: opacity 0.24s ease, transform 0.32s var(--spring-snappy);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -2275,6 +2496,7 @@
 
     function openHomeMenu() {
       homeScreen.classList.remove('hidden');
+      document.getElementById('phone-frame').classList.add('menu-open');
     }
 
     let loadedModelKey = null;
@@ -2292,6 +2514,7 @@
       document.getElementById('car-badge-text').textContent = car.name;
 
       homeScreen.classList.add('hidden');
+      document.getElementById('phone-frame').classList.remove('menu-open');
       setTimeout(syncCanvasSize, 50);
 
       if (loadedModelKey === car.modelKey && !isLoadingModel) {
@@ -2349,9 +2572,10 @@
 
       homeCarsList.innerHTML = '';
 
-      filtered.forEach((car) => {
+      filtered.forEach((car, idx) => {
         const card = document.createElement('div');
         card.className = 'car-menu-card';
+        card.style.setProperty('--i', idx);
         card.dataset.carId = car.id;
         card.innerHTML = `
           <div class="car-card-top">
@@ -2818,9 +3042,10 @@
       partsCountEl.textContent = `${filtered.length} قطعة`;
       partsListEl.innerHTML = '';
 
-      filtered.forEach((part) => {
+      filtered.forEach((part, idx) => {
         const card = document.createElement('div');
         card.className = 'part-card' + (selectedPart?.id === part.id ? ' selected' : '');
+        card.style.setProperty('--i', Math.min(idx, 10));
         card.dataset.id = part.id;
         const hasCad = Boolean(PART_MODEL_URLS[part.id]);
         card.innerHTML = `
@@ -2978,6 +3203,8 @@
 
         carRoot.visible = false;
         partStageRoot.visible = true;
+        partStageRoot.rotation.y = -0.38;
+        partStageSpinVel = 0.042;
         isIsolated = true;
         btnIsolateText.textContent = 'إظهار السيارة بالكامل';
         setExplode(0);
@@ -3089,6 +3316,7 @@
       subParts.forEach((sp, idx) => {
         const card = document.createElement('div');
         card.className = 'subpart-card';
+        card.style.setProperty('--i', idx);
         card.innerHTML = `
           <div class="subpart-info">
             <div class="subpart-name">${sp.name}</div>
@@ -3146,6 +3374,9 @@
         const el = document.getElementById(id);
         el.textContent = totalQty;
         el.classList.toggle('visible', totalQty > 0);
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        if (totalQty > 0) el.classList.add('pop');
       });
     }
 
@@ -3241,10 +3472,12 @@
     function openCart() {
       renderCart();
       document.getElementById('cart-screen').classList.add('open');
+      document.getElementById('phone-frame').classList.add('cart-open');
     }
 
     function closeCart() {
       document.getElementById('cart-screen').classList.remove('open');
+      document.getElementById('phone-frame').classList.remove('cart-open');
     }
 
     function resetView() {
@@ -3283,11 +3516,49 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    sheetHandle.addEventListener('click', () => {
-      sheetState = sheetState === 0 ? 1 : 0;
-      bottomSheet.classList.toggle('expanded', sheetState === 1);
-      setTimeout(syncCanvasSize, 300);
+    // Interactive touch/mouse draggable Bottom Sheet with spring snap
+    let sheetDragging = false;
+    let sheetDragStartY = 0;
+    let sheetStartHeight = 0;
+    let sheetMoved = false;
+
+    sheetHandle.addEventListener('pointerdown', (e) => {
+      sheetDragging = true;
+      sheetMoved = false;
+      sheetDragStartY = e.clientY;
+      sheetStartHeight = bottomSheet.getBoundingClientRect().height;
+      bottomSheet.classList.add('dragging');
+      sheetHandle.setPointerCapture(e.pointerId);
     });
+
+    sheetHandle.addEventListener('pointermove', (e) => {
+      if (!sheetDragging) return;
+      const dy = sheetDragStartY - e.clientY;
+      if (Math.abs(dy) > 4) sheetMoved = true;
+      const phoneH = document.getElementById('phone-frame').clientHeight;
+      const nextH = Math.max(phoneH * 0.28, Math.min(phoneH * 0.76, sheetStartHeight + dy));
+      bottomSheet.style.height = `${nextH}px`;
+      syncCanvasSize();
+    });
+
+    const endSheetDrag = () => {
+      if (!sheetDragging) return;
+      sheetDragging = false;
+      bottomSheet.classList.remove('dragging');
+      const phoneH = document.getElementById('phone-frame').clientHeight;
+      const curH = bottomSheet.getBoundingClientRect().height;
+      bottomSheet.style.height = '';
+      if (!sheetMoved) {
+        sheetState = sheetState === 0 ? 1 : 0;
+      } else {
+        sheetState = curH > phoneH * 0.56 ? 1 : 0;
+      }
+      bottomSheet.classList.toggle('expanded', sheetState === 1);
+      setTimeout(syncCanvasSize, 360);
+    };
+
+    sheetHandle.addEventListener('pointerup', endSheetDrag);
+    sheetHandle.addEventListener('pointercancel', endSheetDrag);
 
     searchInput.addEventListener('input', (e) => renderPartsList(e.target.value));
     sliderOpacity.addEventListener('input', (e) => setBodyOpacity(Number(e.target.value)));
@@ -3397,6 +3668,8 @@
       }
     });
 
+    let partStageSpinVel = 0;
+
     function animate() {
       requestAnimationFrame(animate);
       if (cameraGoal && targetGoal) {
@@ -3407,10 +3680,15 @@
           targetGoal = null;
         }
       }
+      if (partStageRoot.visible && Math.abs(partStageSpinVel) > 0.0005) {
+        partStageRoot.rotation.y += partStageSpinVel;
+        partStageSpinVel *= 0.94;
+      }
       controls.update();
       renderer.render(scene, camera);
     }
 
+    document.getElementById('phone-frame').classList.add('menu-open');
     renderHomeCars();
     animate();
     loadModelByKey('concept', CAR_FLEET[0]);
